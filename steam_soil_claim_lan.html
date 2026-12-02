@@ -1,0 +1,2371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steam, Soil & Claim — Grade 8 History Simulation (CAPS)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --parchment-bg: #f4efe6;
+      --parchment-card: #fbf8f1;
+      --brass-primary: #9a6b2f;
+      --brass-dark: #6c471b;
+      --ink-dark: #1f2421;
+      --slate-map: #1a2634;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--parchment-bg);
+      color: var(--ink-dark);
+      background-image: radial-gradient(#d8cebe 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    .font-display {
+      font-family: 'Cinzel', serif;
+    }
+
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Aged Broadsheet Newspaper Styling */
+    .aged-paper {
+      background-color: #ebe0c9;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(168, 134, 84, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(139, 101, 52, 0.22) 0%, transparent 50%),
+        repeating-linear-gradient(0deg, rgba(60, 45, 25, 0.03) 0px, rgba(60, 45, 25, 0.03) 1px, transparent 1px, transparent 3px);
+      box-shadow: inset 0 0 45px rgba(92, 64, 28, 0.35), 0 20px 50px rgba(0, 0, 0, 0.75);
+      color: #231d16;
+    }
+
+    .newsprint-columns {
+      column-count: 1;
+    }
+    @media (min-width: 768px) {
+      .newsprint-columns {
+        column-count: 2;
+        column-gap: 1.5rem;
+        column-rule: 1px solid rgba(68, 52, 33, 0.35);
+      }
+    }
+
+    .newspaper-article {
+      break-inside: avoid;
+      margin-bottom: 1rem;
+    }
+
+    /* Greyscale Engraved Avatar Portrait Frame */
+    .avatar-portrait {
+      filter: grayscale(100%) contrast(1.18);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .avatar-portrait:hover {
+      filter: grayscale(85%) contrast(1.25);
+      transform: scale(1.05);
+      box-shadow: 0 0 0 3px #d97706;
+    }
+
+    /* Hex Map Styling */
+    .hex-tile {
+      cursor: pointer;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+
+    .hex-tile:hover polygon {
+      filter: brightness(1.14);
+      stroke: #fbbf24;
+      stroke-width: 3px;
+    }
+
+    .hex-selected polygon {
+      stroke: #f59e0b !important;
+      stroke-width: 3.5px !important;
+      filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.65));
+    }
+
+    .hex-target polygon {
+      stroke: #38bdf8 !important;
+      stroke-width: 3px !important;
+      stroke-dasharray: 5, 3;
+      animation: pulseStroke 1.2s infinite;
+    }
+
+    @keyframes pulseStroke {
+      0%, 100% { stroke-opacity: 1; }
+      50% { stroke-opacity: 0.35; }
+    }
+
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -24; }
+    }
+
+    .migration-arrow {
+      stroke-dasharray: 6, 6;
+      animation: dashFlow 1s linear infinite;
+    }
+
+    /* Custom Scrollbar for Logs & Dialogues */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e7dfd1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #a89882;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP COMMAND & METRICS BAR -->
+  <header class="bg-[#1c2329] text-[#f4efe6] border-b-4 border-[#9a6b2f] shadow-lg sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Title & Curriculum Badge -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-[#c58f44] to-[#7c511d] flex items-center justify-center shadow-inner border border-amber-300/40 shrink-0">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="font-display text-base sm:text-lg font-bold tracking-wide text-amber-200">STEAM, SOIL &amp; CLAIM</h1>
+            <span class="hidden md:inline-block text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-amber-900/60 border border-amber-500/40 text-amber-200">CAPS Gr.8 History</span>
+            <span id="lan-status-pill" class="text-[10px] font-mono-num px-2 py-0.5 rounded bg-emerald-950/90 border border-emerald-500/50 text-emerald-300 flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span id="lan-pill-text">LAN PIN: 1860 • Learner</span>
+            </span>
+          </div>
+          <p id="act-subtitle" class="text-xs text-slate-300">Act I: Industrial Revolution in Britain (1760–1850s)</p>
+        </div>
+      </div>
+
+      <!-- Core Score Counters -->
+      <div class="flex items-center gap-2 sm:gap-4 flex-wrap">
+        <!-- Capital Points -->
+        <div class="bg-[#27313a] px-3 py-1.5 rounded-lg border border-amber-500/30 flex items-center gap-2" title="Capital Points: Industrial & mining wealth">
+          <span class="text-amber-400 text-sm font-bold">£</span>
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 leading-none">Capital (CP)</div>
+            <div id="stat-cp" class="font-mono-num text-sm sm:text-base font-bold text-amber-300">120</div>
+          </div>
+        </div>
+
+        <!-- Social Stability Points -->
+        <div class="bg-[#27313a] px-3 py-1.5 rounded-lg border border-emerald-500/30 flex items-center gap-2" title="Social Stability: Worker health, housing & cohesion (Must stay >= 20% at Round 5)">
+          <span class="text-emerald-400 text-sm font-bold">♥</span>
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 leading-none">Stability (SSP)</div>
+            <div id="stat-ssp" class="font-mono-num text-sm sm:text-base font-bold text-emerald-300">65%</div>
+          </div>
+        </div>
+
+        <!-- Historical Insight Points -->
+        <div class="bg-[#27313a] px-3 py-1.5 rounded-lg border border-sky-500/30 flex items-center gap-2" title="Historical Insight Points: Earned from dialogues, newspapers & CAPS source checks">
+          <span class="text-sky-400 text-sm font-bold">★</span>
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 leading-none">Insight (HIP)</div>
+            <div id="stat-hip" class="font-mono-num text-sm sm:text-base font-bold text-sky-300">25</div>
+          </div>
+        </div>
+
+        <!-- Moral & Community Cohesion Tracker -->
+        <div class="hidden xl:flex bg-[#27313a] px-3 py-1.5 rounded-lg border border-amber-300/30 items-center gap-2" title="Moral, Faith & Community Cohesion: Chapels, Missions, Temples/Mosques & Cultural Solidarity">
+          <span class="text-amber-200 text-sm font-bold">✦</span>
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 leading-none">Cohesion</div>
+            <div id="stat-cohesion" class="font-mono-num text-sm sm:text-base font-bold text-amber-200">50</div>
+          </div>
+        </div>
+
+        <!-- Combined Gate Score -->
+        <div class="hidden lg:flex bg-[#27313a] px-3 py-1.5 rounded-lg border border-purple-400/30 items-center gap-2" title="Combined Score = CP + (3 × SSP) + (2 × HIP) + Cohesion. Need 500+ by Round 5 Gate">
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 leading-none">Total Score</div>
+            <div id="stat-total" class="font-mono-num text-sm sm:text-base font-bold text-purple-300">415</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Round, Scoreboard, Newspaper, LAN/Admin & Map Switcher Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <div class="bg-[#11161a] px-2.5 py-1.5 rounded-lg border border-slate-600 text-center">
+          <div class="text-[10px] uppercase text-slate-400 leading-none">Round</div>
+          <div id="stat-round" class="font-mono-num text-xs sm:text-sm font-bold text-white">1 / 10</div>
+        </div>
+
+        <!-- Live LAN Multi-Learner Scoreboard Button -->
+        <button id="btn-open-scoreboard" onclick="openScoreboard()" class="px-2.5 py-2 rounded-lg bg-purple-900/80 hover:bg-purple-800 text-purple-100 text-xs font-bold border border-purple-400/50 shadow flex items-center gap-1 transition" title="View Live Multi-Learner LAN Scoreboard">
+          <span>🏆</span>
+          <span class="hidden md:inline">Scoreboard</span>
+        </button>
+
+        <!-- Period Newspaper Reader Button -->
+        <button id="btn-open-newspaper" onclick="openNewspaper()" class="relative px-2.5 py-2 rounded-lg bg-[#e8dcc4] hover:bg-[#f2e8d5] text-[#2b2114] text-xs font-bold border-2 border-[#9a6b2f] shadow flex items-center gap-1 transition" title="Read Period Broadsheet Newspaper for Historical Events (+5 HIP)">
+          <span>📰</span>
+          <span class="hidden sm:inline">Gazette</span>
+          <span id="news-unread-dot" class="w-2.5 h-2.5 rounded-full bg-red-600 animate-ping absolute -top-1 -right-1"></span>
+        </button>
+
+        <!-- Teacher / Admin Console Button -->
+        <button id="btn-open-admin" onclick="openAdminDashboard()" class="px-2.5 py-2 rounded-lg bg-amber-950 hover:bg-amber-900 text-amber-200 text-xs font-bold border border-amber-500/50 shadow flex items-center gap-1 transition" title="Teacher Host Summary, Scenario Editor & Random Historical Events">
+          <span>⚙️</span>
+          <span class="hidden md:inline">Admin</span>
+        </button>
+
+        <!-- Quick Prototype Map Preview Toggle -->
+        <button id="btn-toggle-map" onclick="toggleMapPreview()" class="px-2.5 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-medium text-amber-200 border border-slate-500 transition" title="Preview Act I or Act II Map">
+          Map
+        </button>
+
+        <!-- LAN Login / Logout Button -->
+        <button id="btn-lan-auth" onclick="openLanAuthModal()" class="px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-600 transition" title="LAN Network Settings, Login & Logout">
+          LAN / Logout
+        </button>
+
+        <button id="btn-end-turn" onclick="initiateEndTurn()" class="px-3 py-2 rounded-lg bg-gradient-to-r from-[#b87d32] to-[#8c5a1c] hover:from-[#cc8d3b] hover:to-[#9e6620] text-white text-xs sm:text-sm font-bold shadow-md border border-amber-300/40 transition">
+          Resolve &rarr;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ACTIVE HISTORICAL RANDOM EVENT BANNER (TRIGGERED BY TEACHER OR SIMULATION) -->
+  <div id="random-event-banner" class="hidden bg-gradient-to-r from-[#4a1d1f] via-[#6b272a] to-[#4a1d1f] text-amber-100 border-b-2 border-amber-400 px-4 py-2 shadow-inner">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex items-center gap-2">
+        <span id="revent-badge" class="px-2 py-0.5 rounded bg-amber-400 text-[#1c2329] font-extrabold uppercase text-[10px] tracking-wider">CLIMATE EVENT</span>
+        <strong id="revent-title" class="text-amber-200">Severe Highveld Drought (1862):</strong>
+        <span id="revent-desc" class="text-amber-50">Ox-wagon transport slows and crop yields drop across the interior (-10 CP, -5% SSP).</span>
+      </div>
+      <button onclick="dismissRandomEventBanner()" class="text-xs underline text-amber-300 hover:text-white">Acknowledge</button>
+    </div>
+  </div>
+
+  <!-- MAIN WORKSPACE: 3-COLUMN RESPONSIVE GRID -->
+  <main class="max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+    <!-- LEFT COLUMN: HEX MAP VIEWPORT (7 cols on lg) -->
+    <section class="lg:col-span-7 flex flex-col bg-[#16222f] rounded-xl border-2 border-[#8c622b] shadow-xl overflow-hidden">
+      <!-- Round Historical Briefing Strip -->
+      <div class="bg-[#233242] px-4 py-2 border-b border-slate-700 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2">
+          <span id="round-era-badge" class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/40 text-amber-200 font-bold uppercase text-[10px]">1760–1780 • Britain</span>
+          <span id="round-headline" class="font-semibold text-white">Round 1: Merchant Capital &amp; Early Textile Mills</span>
+        </div>
+        <div class="flex items-center gap-3 text-[11px] font-mono-num">
+          <span class="text-amber-300">Actions: <strong id="actions-remaining">2</strong>/2</span>
+          <span id="gate-indicator" class="text-slate-300">Act II Gate (R5): Need 500 Pts &amp; &ge;20% SSP</span>
+        </div>
+      </div>
+
+      <!-- Map Header & Filter / Mode Controls -->
+      <div class="bg-[#1e2d3d] px-4 py-2.5 border-b border-slate-700 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 id="map-title" class="font-display text-sm sm:text-base font-bold text-amber-200 tracking-wide">
+            INDUSTRIAL BRITAIN — REGIONAL HEX CARTOGRAPHY
+          </h2>
+          <p id="map-instruction" class="text-[11px] text-slate-300">
+            Click any hex tile to inspect cities, construct industry/housing, or migrate population tokens.
+          </p>
+        </div>
+        <div id="migration-banner" class="hidden items-center gap-2 bg-sky-900/80 border border-sky-400 px-2.5 py-1 rounded-lg text-xs text-sky-100">
+          <span>Select destination hex for migration...</span>
+          <button onclick="cancelMigration()" class="underline font-bold text-amber-300">Cancel</button>
+        </div>
+      </div>
+
+      <!-- Interactive SVG Hex Canvas -->
+      <div class="relative flex-1 min-h-[410px] sm:min-h-[470px] flex items-center justify-center bg-[#13202c] p-2 overflow-hidden">
+        <svg id="hex-map-svg" viewBox="0 0 680 540" class="w-full h-full max-h-[520px] select-none">
+          <defs>
+            <!-- Subtle Grid & Glow Filters -->
+            <pattern id="seaGrid" width="30" height="30" patternUnits="userSpaceOnUse">
+              <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#1e3144" stroke-width="0.8"/>
+            </pattern>
+            <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+              <polygon points="0 0, 8 3, 0 6" fill="#38bdf8" />
+            </marker>
+          </defs>
+
+          <!-- Cartographic Sea Background -->
+          <rect width="680" height="540" fill="url(#seaGrid)" />
+
+          <!-- Compass Rose -->
+          <g transform="translate(615, 65)" opacity="0.65">
+            <circle cx="0" cy="0" r="24" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2"/>
+            <polygon points="0,-22 4,-4 22,0 4,4 0,22 -4,4 -22,0 -4,-4" fill="#cbd5e1"/>
+            <text x="0" y="-27" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="bold">N</text>
+          </g>
+
+          <!-- Decorative Coastline / Geographic Reference Silhouette -->
+          <g id="map-backdrop-layer"></g>
+
+          <!-- Hex Tiles Layer -->
+          <g id="hex-tiles-layer"></g>
+
+          <!-- Migration & Trade Flow Arrows Layer -->
+          <g id="migration-arrows-layer"></g>
+        </svg>
+
+        <!-- Floating Map Legend -->
+        <div id="map-legend" class="absolute bottom-2.5 left-2.5 bg-[#0f1720]/90 backdrop-blur-sm border border-slate-600/80 rounded-lg p-2.5 text-[11px] text-slate-200 max-w-[250px] shadow-lg">
+          <div class="font-bold text-amber-300 uppercase tracking-wider text-[10px] mb-1.5">Terrain &amp; Economic Zones</div>
+          <div id="legend-items" class="grid grid-cols-2 gap-x-3 gap-y-1"></div>
+          <div class="mt-2 pt-1.5 border-t border-slate-700 flex items-center gap-3 text-[10px] text-slate-300">
+            <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-300"></span> Pop. Token</span>
+            <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded bg-emerald-400"></span> Structure</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: TILE INSPECTOR, CHARACTER DIALOGUES & TURN LOG (5 cols on lg) -->
+    <section class="lg:col-span-5 flex flex-col gap-4">
+
+      <!-- 1. SELECTED HEX INSPECTOR & ACTIONS CARD -->
+      <div class="bg-[#fbf8f1] rounded-xl border-2 border-[#cbbba0] shadow-md p-4">
+        <div class="flex items-start justify-between gap-2 border-b border-[#e2d7c5] pb-2.5">
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="insp-terrain-badge" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-slate-700 text-white">Industrial Hub</span>
+              <span id="insp-coords" class="text-[11px] font-mono-num text-stone-500">Hex (3, 4)</span>
+            </div>
+            <h3 id="insp-city-name" class="font-display text-lg font-bold text-[#1f2421] mt-1">Manchester</h3>
+          </div>
+          <div class="text-right">
+            <div class="text-[11px] text-stone-500">Population / Cap.</div>
+            <div id="insp-pop-cap" class="font-mono-num text-sm font-bold text-stone-800">3 / 4 Tokens</div>
+          </div>
+        </div>
+
+        <p id="insp-desc" class="text-xs text-stone-700 mt-2 leading-relaxed">
+          Rapidly growing cotton textile hub ("Cottonopolis") powered by nearby Lancashire coalfields and canal links.
+        </p>
+
+        <!-- Existing Structures on Hex -->
+        <div class="mt-3">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-1">Constructed Infrastructure</div>
+          <div id="insp-buildings" class="flex flex-wrap gap-1.5 min-h-[26px]">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Action Buttons: Build & Migrate -->
+        <div class="mt-3 pt-3 border-t border-[#e2d7c5]">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-stone-600">Available District Actions</span>
+            <button id="btn-start-migrate" onclick="startMigration()" class="px-2.5 py-1 rounded-lg bg-sky-700 hover:bg-sky-600 text-white text-xs font-semibold flex items-center gap-1 shadow-sm transition">
+              <span>⇄ Migrate Pop. Token</span>
+            </button>
+          </div>
+          <div id="insp-build-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. HISTORICAL CHARACTER DISCUSSIONS (IN-TURN ROLEPLAY) -->
+      <div class="bg-[#fbf8f1] rounded-xl border-2 border-[#9a6b2f]/60 shadow-md p-4 flex-1 flex flex-col">
+        <div class="flex items-center justify-between border-b border-[#e2d7c5] pb-2 mb-2.5">
+          <div>
+            <h3 class="font-display text-sm font-bold text-[#6c471b] uppercase tracking-wide">Historical Voices &amp; Negotiations</h3>
+            <p class="text-[11px] text-stone-600">Consult key figures each round to uncover risks &amp; earn Historical Insight (HIP).</p>
+          </div>
+        </div>
+
+        <!-- Character Selector Tabs -->
+        <div id="character-tabs" class="grid grid-cols-3 gap-1.5 mb-3">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Active Character Dialogue Box -->
+        <div id="dialogue-panel" class="bg-[#f2ece0] rounded-lg border border-[#d6c8b2] p-3 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2.5 mb-2">
+              <div class="flex items-center gap-2.5">
+                <!-- Clickable Greyscale Engraved Profile Photo -->
+                <button onclick="openCharacterBio()" class="relative group shrink-0 focus:outline-none" title="Click profile photo to read historical biography">
+                  <div id="char-avatar-container" class="w-14 h-14 rounded-full overflow-hidden border-2 border-[#6c471b] bg-stone-300 avatar-portrait shadow-md">
+                    <!-- Inline SVG engraved portrait injected here -->
+                  </div>
+                  <span class="absolute -bottom-1 left-1/2 -translate-x-1/2 bg-[#1c2329] text-amber-200 text-[9px] font-bold uppercase px-1.5 py-0.2 rounded border border-amber-500/60 group-hover:bg-amber-700 group-hover:text-white transition">
+                    Bio
+                  </span>
+                </button>
+                <div>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span id="char-name" class="font-bold text-sm text-stone-900">Ned Ludd</span>
+                    <span id="char-theme-tag" class="text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-900/15 text-[#6c471b] font-semibold">Resistance</span>
+                  </div>
+                  <span id="char-role" class="block text-[11px] text-[#7c511d] font-medium">Skilled Handloom Weaver • Luddite Movement</span>
+                  <button onclick="openCharacterBio()" class="text-[10px] text-sky-800 hover:underline font-semibold mt-0.5">
+                    Read Historical Profile &rarr;
+                  </button>
+                </div>
+              </div>
+              <span id="char-trust-badge" class="text-[10px] font-mono-num px-2 py-0.5 rounded bg-stone-200 text-stone-700 border border-stone-300 shrink-0">Awaiting</span>
+            </div>
+            <p id="char-quote" class="text-xs italic text-stone-800 bg-white/80 p-2.5 rounded border border-stone-200 leading-relaxed">
+              "These new power frames throw twenty skilled weavers onto the parish dole! Will you protect our craft or side with the mill owners?"
+            </p>
+          </div>
+
+          <!-- Dialogue Stance Choices -->
+          <div id="char-choices" class="mt-2.5 space-y-1.5">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. CHRONICLE / EVENT LOG -->
+      <div class="bg-[#232b32] text-slate-200 rounded-xl border border-slate-700 p-3">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Historical Chronicle &amp; Turn Log</span>
+          <span id="advisor-badge" class="text-[10px] text-emerald-300 font-medium">Active Advisor: None</span>
+        </div>
+        <div id="event-log" class="text-xs space-y-1 max-h-24 overflow-y-auto pr-1 text-slate-300">
+          <div>• <strong class="text-amber-200">Round 1 (1760):</strong> Merchant capital from Atlantic trade enters British textile districts. Open the <strong>Gazette</strong> or select a hex tile to begin.</div>
+        </div>
+      </div>
+
+      <!-- 4. MINI LIVE LAN LEADERBOARD STRIP -->
+      <div class="bg-[#fbf8f1] rounded-xl border-2 border-purple-900/30 shadow-sm p-3">
+        <div class="flex items-center justify-between mb-2">
+          <div class="flex items-center gap-1.5">
+            <span class="text-sm">🏆</span>
+            <h4 class="font-display text-xs font-bold uppercase tracking-wider text-purple-950">Live Classroom LAN Standings</h4>
+          </div>
+          <button onclick="openScoreboard()" class="text-[11px] font-bold text-purple-800 hover:underline">Full Category Board &rarr;</button>
+        </div>
+        <div id="mini-leaderboard-list" class="space-y-1.5 text-xs">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- MODAL 1: CAPS SOURCE / MAP INSIGHT CHECK & ROUND RESOLUTION -->
+  <div id="modal-overlay" class="fixed inset-0 bg-black/75 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+    <div class="bg-[#fbf8f1] border-4 border-[#9a6b2f] rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden">
+      <div class="bg-[#1c2329] text-amber-200 px-5 py-3.5 flex items-center justify-between border-b-2 border-[#9a6b2f]">
+        <h3 id="modal-title" class="font-display text-base sm:text-lg font-bold">CAPS Historian's Insight Check</h3>
+        <span id="modal-badge" class="text-xs px-2.5 py-0.5 rounded bg-amber-900/70 border border-amber-400/40 text-amber-200">Round 1 Review</span>
+      </div>
+      <div id="modal-body" class="p-5 text-sm text-stone-800 space-y-4 max-h-[75vh] overflow-y-auto">
+        <!-- Dynamic modal content -->
+      </div>
+      <div id="modal-footer" class="bg-[#efe7d8] px-5 py-3 border-t border-[#d6c8b2] flex justify-end gap-2">
+        <!-- Dynamic buttons -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: HISTORICAL CHARACTER BIOGRAPHY & GREYSCALE PROFILE PHOTO -->
+  <div id="bio-modal-overlay" class="fixed inset-0 bg-black/75 backdrop-blur-xs hidden items-center justify-center p-4 z-50" onclick="if(event.target===this) closeBioModal()">
+    <div class="bg-[#fbf8f1] border-4 border-[#6c471b] rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
+      <div class="bg-[#1c2329] text-amber-200 px-5 py-3 flex items-center justify-between border-b-2 border-[#9a6b2f]">
+        <span class="font-display text-sm sm:text-base font-bold tracking-wide">ARCHIVAL BIOGRAPHY &amp; PROFILE</span>
+        <button onclick="closeBioModal()" class="text-slate-300 hover:text-white text-lg font-bold leading-none">&times;</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div class="flex items-center gap-4 border-b border-[#dfd3be] pb-4">
+          <div id="bio-portrait-large" class="w-24 h-24 rounded-xl overflow-hidden border-3 border-[#6c471b] bg-stone-300 shadow-lg shrink-0 avatar-portrait">
+            <!-- Large greyscale engraved portrait -->
+          </div>
+          <div>
+            <span id="bio-era-tag" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#6c471b] text-amber-100">1779–1816 • Britain</span>
+            <h4 id="bio-name" class="font-display text-xl font-bold text-stone-900 mt-1">Ned Ludd</h4>
+            <p id="bio-role" class="text-xs font-semibold text-[#8c5a1c]">Artisan Weaver &amp; Symbol of Worker Resistance</p>
+            <p id="bio-faith-culture" class="text-[11px] text-stone-600 mt-1 italic">Cultural Context: English Artisan Guilds &amp; Chapel Mutual Aid</p>
+          </div>
+        </div>
+        <div>
+          <h5 class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-1">Historical Background &amp; Story</h5>
+          <p id="bio-story" class="text-xs sm:text-sm text-stone-800 leading-relaxed"></p>
+        </div>
+        <div class="bg-[#f0e7d6] border-l-4 border-[#9a6b2f] p-3 rounded-r-lg">
+          <div class="text-[10px] font-bold uppercase text-[#6c471b] mb-0.5">Historical Significance (CAPS Grade 8)</div>
+          <p id="bio-significance" class="text-xs text-stone-800 leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="bg-[#efe7d8] px-5 py-2.5 border-t border-[#d6c8b2] flex justify-end">
+        <button onclick="closeBioModal()" class="px-4 py-1.5 rounded-lg bg-[#6c471b] hover:bg-[#855822] text-white text-xs font-bold">Return to Simulation</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: AGED HISTORICAL BROADSHEET NEWSPAPER -->
+  <div id="newspaper-modal-overlay" class="fixed inset-0 bg-black/80 backdrop-blur-xs hidden items-center justify-center p-2 sm:p-5 z-50" onclick="if(event.target===this) closeNewspaper()">
+    <div class="aged-paper border-4 border-[#5c4326] rounded-lg max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <!-- Broadsheet Top Masthead -->
+      <div class="px-5 pt-4 pb-3 border-b-4 double border-[#3b2c1a] text-center relative">
+        <button onclick="closeNewspaper()" class="absolute top-3 right-4 px-2.5 py-1 rounded bg-[#3b2c1a] text-[#ebe0c9] hover:bg-black text-xs font-bold">
+          Close Paper &times;
+        </button>
+        <div class="flex items-center justify-between text-[10px] sm:text-xs font-mono-num uppercase tracking-widest text-[#4a3822] border-b border-[#5c4326]/50 pb-1 mb-1.5">
+          <span id="news-vol">VOL. XIV — NO. 108</span>
+          <span id="news-date">MANCHESTER, LANCASHIRE · AUTUMN 1775</span>
+          <span>PRICE: TWO PENCE</span>
+        </div>
+        <h2 id="news-masthead" class="font-display text-xl sm:text-3xl font-extrabold tracking-wider uppercase text-[#1d160e]">
+          THE NORTHERN STAR &amp; MANCHESTER CHRONICLE
+        </h2>
+        <p id="news-motto" class="text-[11px] italic text-[#4a3822] mt-0.5">
+          "Faithful Record of Industry, Labour, Parish Reform, and Empire"
+        </p>
+      </div>
+
+      <!-- Broadsheet Scrollable Articles -->
+      <div class="p-4 sm:p-6 overflow-y-auto flex-1 space-y-4">
+        <!-- Lead Headline Banner -->
+        <div class="border-b-2 border-[#3b2c1a] pb-3 text-center">
+          <h3 id="news-lead-headline" class="font-display text-lg sm:text-2xl font-bold uppercase text-[#1d160e] leading-tight">
+            WATER-FRAMES &amp; SPINNING JENNIES TRANSFORM LANCASHIRE TEXTILE TRADE
+          </h3>
+          <p id="news-lead-sub" class="text-xs italic text-[#4a3822] mt-1">
+            Special Dispatch from our Correspondents in Liverpool, Manchester &amp; the Midlands
+          </p>
+        </div>
+
+        <!-- Multi-column Period Articles + Engraved Woodcut -->
+        <div id="news-articles-grid" class="newsprint-columns text-xs sm:text-[13px] leading-relaxed text-[#231d16]">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Period Public Notice / Classified Box -->
+        <div class="border-2 border-dashed border-[#4a3822] bg-[#e2d4b7]/70 p-3 rounded">
+          <div class="text-[11px] font-bold uppercase tracking-widest text-[#3b2c1a] mb-1">
+            ✦ PUBLIC NOTICES, PARISH &amp; COMMUNITY ANNOUNCEMENTS
+          </div>
+          <p id="news-notice" class="text-xs italic text-[#2d2317]"></p>
+        </div>
+      </div>
+
+      <!-- Broadsheet Footer -->
+      <div class="bg-[#dfd1b5] px-5 py-2.5 border-t-2 border-[#5c4326] flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span id="news-hip-status" class="font-semibold text-[#4a3822]">★ Reading the Gazette grants +5 Historical Insight Points (HIP) per round.</span>
+        <button onclick="closeNewspaper()" class="px-4 py-1.5 rounded bg-[#3b2c1a] hover:bg-[#1f170d] text-[#f4ead5] font-bold">
+          Fold Newspaper &amp; Return to Map
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: MULTI-LEARNER COMPETITIVE SCOREBOARD -->
+  <div id="scoreboard-modal-overlay" class="fixed inset-0 bg-black/80 backdrop-blur-xs hidden items-center justify-center p-3 sm:p-5 z-50" onclick="if(event.target===this) closeScoreboard()">
+    <div class="bg-[#fbf8f1] border-4 border-purple-900 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="bg-[#1c2329] text-amber-200 px-5 py-3.5 flex items-center justify-between border-b-2 border-purple-500">
+        <div>
+          <h3 class="font-display text-base sm:text-lg font-bold tracking-wide text-white">🏆 CLASSROOM LAN SCOREBOARD &amp; CATEGORY LEADERS</h3>
+          <p id="sb-room-meta" class="text-[11px] text-slate-300">Room PIN: 1860 • Host: 192.168.1.10:8080 • Live Sync via LAN</p>
+        </div>
+        <button onclick="closeScoreboard()" class="text-slate-300 hover:text-white text-xl font-bold leading-none">&times;</button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4">
+        <!-- Category Champions Cards -->
+        <div id="sb-category-leaders" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Full Multi-Learner Ranking Table -->
+        <div class="bg-white rounded-xl border border-stone-300 overflow-x-auto shadow-xs">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-[#232b32] text-amber-100 uppercase text-[10px] tracking-wider">
+                <th class="py-2.5 px-3">Rank</th>
+                <th class="py-2.5 px-3">Learner / Team</th>
+                <th class="py-2.5 px-3">Status</th>
+                <th class="py-2.5 px-3 text-right">Capital (CP)</th>
+                <th class="py-2.5 px-3 text-right">Stability (SSP)</th>
+                <th class="py-2.5 px-3 text-right">Insight (HIP)</th>
+                <th class="py-2.5 px-3 text-right">Cohesion</th>
+                <th class="py-2.5 px-3 text-right">Total Objective</th>
+              </tr>
+            </thead>
+            <tbody id="sb-table-body" class="divide-y divide-stone-200">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="bg-[#efe7d8] px-5 py-3 border-t border-[#d6c8b2] flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span class="text-stone-600"><strong>Objective Formula:</strong> Total = CP + (3 &times; SSP) + (2 &times; HIP) + Cohesion</span>
+        <div class="flex gap-2">
+          <button onclick="simulateLanPeersTurn()" class="px-3 py-1.5 rounded-lg bg-purple-800 hover:bg-purple-700 text-white font-semibold">↻ Sync LAN Peers</button>
+          <button onclick="closeScoreboard()" class="px-4 py-1.5 rounded-lg bg-[#1c2329] text-amber-200 font-bold">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: LAN NETWORK SETTINGS, LOGIN & LOGOUT PROCEDURE -->
+  <div id="lan-modal-overlay" class="fixed inset-0 bg-black/80 backdrop-blur-xs hidden items-center justify-center p-3 sm:p-5 z-50" onclick="if(event.target===this) closeLanAuthModal()">
+    <div class="bg-[#fbf8f1] border-4 border-[#1c2329] rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
+      <div class="bg-[#1c2329] text-amber-200 px-5 py-3.5 flex items-center justify-between border-b-2 border-[#9a6b2f]">
+        <h3 class="font-display text-base sm:text-lg font-bold">🌐 LAN SESSION &amp; LOGIN / LOGOUT</h3>
+        <button onclick="closeLanAuthModal()" class="text-slate-300 hover:text-white text-xl font-bold leading-none">&times;</button>
+      </div>
+
+      <div class="p-5 space-y-4 text-xs sm:text-sm">
+        <!-- Active Session Status Box -->
+        <div id="lan-active-session-box" class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-400 text-emerald-950 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Connected to Local Classroom Server</div>
+            <div id="lan-session-summary" class="font-bold text-sm mt-0.5">Thabo M. (Learner) • Room PIN: 1860</div>
+            <div id="lan-host-summary" class="text-[11px] font-mono-num text-emerald-800">Host: 192.168.1.10:8080 • WebSocket/Broadcast Sync</div>
+          </div>
+          <button onclick="logoutLanSession()" class="px-3 py-1.5 rounded-lg bg-red-700 hover:bg-red-600 text-white text-xs font-bold shrink-0">
+            Log Out
+          </button>
+        </div>
+
+        <!-- Login / Switch User Form -->
+        <div class="space-y-3 border-t border-stone-300 pt-3">
+          <div class="font-bold uppercase text-[11px] tracking-wider text-stone-600">Join / Switch LAN Session</div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Display Name / Team</label>
+              <input id="lan-input-name" type="text" value="Thabo M." placeholder="e.g., Lerato & Sipho" class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-stone-900 font-medium focus:outline-none focus:border-amber-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Classroom Room PIN</label>
+              <input id="lan-input-pin" type="text" value="1860" maxlength="6" class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white font-mono-num text-stone-900 font-bold focus:outline-none focus:border-amber-600" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">LAN Host IP &amp; Port</label>
+              <input id="lan-input-ip" type="text" value="192.168.1.10:8080" class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white font-mono-num text-stone-800 text-xs focus:outline-none focus:border-amber-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Session Role</label>
+              <select id="lan-input-role" onchange="toggleAdminPassField()" class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-stone-900 font-medium focus:outline-none focus:border-amber-600">
+                <option value="learner">Learner / Student Team</option>
+                <option value="admin">Teacher / Administrator Host</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="lan-admin-pass-wrap" class="hidden">
+            <label class="block text-xs font-semibold text-amber-900 mb-1">Teacher Admin Passcode <span class="text-stone-500 font-normal">(Prototype default: CAPS8)</span></label>
+            <input id="lan-input-pass" type="password" value="CAPS8" class="w-full px-3 py-2 rounded-lg border border-amber-400 bg-amber-50 font-mono-num text-stone-900 focus:outline-none" />
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-[#efe7d8] px-5 py-3 border-t border-[#d6c8b2] flex justify-end gap-2">
+        <button onclick="closeLanAuthModal()" class="px-3.5 py-1.5 rounded-lg bg-stone-300 hover:bg-stone-400 text-stone-800 text-xs font-bold">Cancel</button>
+        <button onclick="loginLanSession()" class="px-4 py-1.5 rounded-lg bg-[#6c471b] hover:bg-[#855822] text-white text-xs font-bold shadow">Connect &amp; Save Session</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 6: TEACHER / ADMINISTRATOR SUMMARY DASHBOARD, SCENARIO EDITOR & RANDOM EVENTS -->
+  <div id="admin-modal-overlay" class="fixed inset-0 bg-black/80 backdrop-blur-xs hidden items-center justify-center p-2 sm:p-5 z-50" onclick="if(event.target===this) closeAdminDashboard()">
+    <div class="bg-[#fbf8f1] border-4 border-[#6c471b] rounded-2xl max-w-5xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <!-- Admin Header -->
+      <div class="bg-[#1c2329] text-amber-200 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#9a6b2f]">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-amber-500 text-[#1c2329] font-extrabold text-[10px] uppercase">TEACHER HOST</span>
+            <h3 class="font-display text-base sm:text-lg font-bold text-white">ADMINISTRATOR CONTROL &amp; CURRICULUM DASHBOARD</h3>
+          </div>
+          <p class="text-[11px] text-slate-300">Monitor learner progress, edit scenario trees &amp; point deltas, or inject random historical events across LAN.</p>
+        </div>
+        <button onclick="closeAdminDashboard()" class="text-slate-300 hover:text-white text-xl font-bold leading-none">&times;</button>
+      </div>
+
+      <!-- Admin Sub-Navigation Tabs -->
+      <div class="bg-[#e8decb] px-5 pt-2.5 border-b border-[#cbbba0] flex flex-wrap gap-2">
+        <button id="admin-tab-btn-summary" onclick="switchAdminTab('summary')" class="px-3.5 py-2 rounded-t-lg text-xs font-bold bg-[#fbf8f1] text-[#6c471b] border-t-2 border-x border-[#9a6b2f]">
+          1. Learner Summary &amp; Pacing
+        </button>
+        <button id="admin-tab-btn-scenarios" onclick="switchAdminTab('scenarios')" class="px-3.5 py-2 rounded-t-lg text-xs font-bold bg-[#dfd3be] text-stone-700 hover:bg-[#efe6d6]">
+          2. Scenario Tree &amp; Point Editor
+        </button>
+        <button id="admin-tab-btn-events" onclick="switchAdminTab('events')" class="px-3.5 py-2 rounded-t-lg text-xs font-bold bg-[#dfd3be] text-stone-700 hover:bg-[#efe6d6]">
+          3. Random Historical Events (Climate, Politics &amp; Discoveries)
+        </button>
+      </div>
+
+      <!-- Admin Tab Content Body -->
+      <div class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-4 text-xs sm:text-sm">
+
+        <!-- TAB 1: LEARNER SUMMARY & PACING -->
+        <div id="admin-pane-summary" class="space-y-4">
+          <!-- Class KPI Cards -->
+          <div id="admin-kpi-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Host Classroom Controls -->
+          <div class="bg-white p-3.5 rounded-xl border border-stone-300 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="font-bold text-stone-900">LAN Room Broadcast Controls</div>
+              <div class="text-xs text-stone-600">Force round progression for all connected browsers or adjust the Act II Gate threshold.</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="text-xs font-semibold text-stone-700 flex items-center gap-1.5 bg-stone-100 px-2.5 py-1.5 rounded-lg border border-stone-300">
+                <span>R5 Gate Pts:</span>
+                <input id="admin-gate-input" type="number" value="500" step="25" onchange="updateGateThreshold(this.value)" class="w-16 font-mono-num font-bold bg-white border border-stone-300 rounded px-1.5 py-0.5 text-center" />
+              </label>
+              <button onclick="adminAdvanceAllToNextRound()" class="px-3.5 py-2 rounded-lg bg-[#6c471b] hover:bg-[#855822] text-white text-xs font-bold shadow">
+                Force Advance Round &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Detailed Learner Diagnostic Table -->
+          <div class="bg-white rounded-xl border border-stone-300 overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-stone-800 text-amber-100 uppercase text-[10px]">
+                  <th class="py-2 px-3">Learner / Team</th>
+                  <th class="py-2 px-3">Current Focus / Hex</th>
+                  <th class="py-2 px-3 text-right">CP</th>
+                  <th class="py-2 px-3 text-right">SSP</th>
+                  <th class="py-2 px-3 text-right">HIP</th>
+                  <th class="py-2 px-3 text-right">Total</th>
+                  <th class="py-2 px-3">Act II Gate Readiness</th>
+                </tr>
+              </thead>
+              <tbody id="admin-learner-table" class="divide-y divide-stone-200">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2: SCENARIO TREE & POINT DELTA EDITOR -->
+        <div id="admin-pane-scenarios" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-xl border border-stone-300">
+            <div class="flex items-center gap-2">
+              <label class="font-bold text-stone-800 text-xs">Select Round to Customize:</label>
+              <select id="admin-round-selector" onchange="renderAdminScenarioEditor()" class="px-3 py-1.5 rounded-lg border border-stone-300 bg-[#fbf8f1] font-semibold text-xs text-stone-900">
+                <!-- Populated dynamically -->
+              </select>
+            </div>
+            <span class="text-[11px] text-emerald-800 font-semibold">Changes apply immediately to active round dialogues &amp; Insight checks.</span>
+          </div>
+
+          <!-- Headline & Era Editor -->
+          <div class="bg-white p-4 rounded-xl border border-stone-300 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold uppercase text-stone-500 mb-1">Historical Era Label</label>
+                <input id="edit-round-era" type="text" class="w-full px-3 py-1.5 rounded-lg border border-stone-300 text-xs font-semibold" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-bold uppercase text-stone-500 mb-1">Round Briefing Headline</label>
+                <input id="edit-round-headline" type="text" class="w-full px-3 py-1.5 rounded-lg border border-stone-300 text-xs font-semibold" />
+              </div>
+            </div>
+
+            <!-- Character Decision Tree Editor -->
+            <div id="edit-characters-container" class="space-y-3 pt-2 border-t border-stone-200">
+              <!-- Populated dynamically -->
+            </div>
+
+            <div class="flex justify-end pt-2">
+              <button onclick="saveAdminScenarioEdits()" class="px-4 py-2 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-bold shadow">
+                ✓ Apply Scenario Tree Updates
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: SELECTABLE RANDOM HISTORICAL EVENTS -->
+        <div id="admin-pane-events" class="hidden space-y-4">
+          <div class="bg-amber-50 border border-amber-300 p-3 rounded-xl flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs text-amber-950">
+              <strong>Inject Historical Event:</strong> Select a period-accurate <em>Climate</em>, <em>Political</em>, or <em>Discovery</em> event to broadcast to all learners on the LAN, or trigger a random event suited to the current Act.
+            </div>
+            <button onclick="triggerRandomActEvent()" class="px-3.5 py-2 rounded-lg bg-amber-700 hover:bg-amber-600 text-white text-xs font-bold shadow shrink-0">
+              🎲 Trigger Random Act Event
+            </button>
+          </div>
+
+          <div id="admin-events-catalog" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+      </div>
+
+      <div class="bg-[#efe7d8] px-5 py-2.5 border-t border-[#d6c8b2] flex justify-between items-center text-xs">
+        <span class="text-stone-600">Administrator Mode • CAPS Grade 8 History LAN Host</span>
+        <button onclick="closeAdminDashboard()" class="px-4 py-1.5 rounded-lg bg-[#1c2329] text-amber-200 font-bold">Done &amp; Return to Map</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST MESSAGE BOX (NO ALERT() USED) -->
+  <div id="toast-box" class="fixed bottom-4 right-4 bg-[#1c2329] text-amber-100 border-2 border-amber-500 px-4 py-2.5 rounded-xl shadow-2xl text-xs sm:text-sm font-medium hidden z-50 max-w-sm">
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CURRICULUM CARTOGRAPHY, BUILDINGS, PORTRAITS & ROUNDS DATA
+    // =========================================================================
+    const TERRAIN_META = {
+      coalfield: { act: 1, label: 'Coalfield & Iron', color: '#374151', stroke: '#9ca3af' },
+      industrial: { act: 1, label: 'Industrial Hub', color: '#7c2d12', stroke: '#fdba74' },
+      port: { act: 1, label: 'Trade Port', color: '#1e3a8a', stroke: '#93c5fd' },
+      rural: { act: 1, label: 'Rural Farmland', color: '#3f6212', stroke: '#bef264' },
+      diamond: { act: 2, label: 'Diamond Fields', color: '#0e7490', stroke: '#67e8f9' },
+      sugar: { act: 2, label: 'Natal Sugar Belt', color: '#15803d', stroke: '#86efac' },
+      kingdom: { act: 2, label: 'Independent Kingdom', color: '#7e22ce', stroke: '#d8b4fe' },
+      boer: { act: 2, label: 'Boer Republic', color: '#9a3412', stroke: '#fdba74' },
+      colonial_port: { act: 2, label: 'Colonial Port / Mission', color: '#1d4ed8', stroke: '#93c5fd' }
+    };
+
+    const BRITAIN_HEXES = [
+      { id: 'glasgow', name: 'Glasgow', col: 2, row: 0, terrain: 'port', pop: 2, cap: 3, buildings: ['Shipyard'], desc: 'Clyde shipbuilding and tobacco/cotton trade port linking Scotland to Atlantic commerce.' },
+      { id: 'newcastle', name: 'Newcastle', col: 4, row: 0, terrain: 'coalfield', pop: 2, cap: 3, buildings: ['Colliery'], desc: 'North-East coalfield supplying "sea coal" to London and early steam engines.' },
+      { id: 'leeds', name: 'Leeds', col: 3, row: 1, terrain: 'industrial', pop: 2, cap: 3, buildings: ['Woollen Mill'], desc: 'West Riding woollen manufacturing centre experiencing rapid mill mechanisation.' },
+      { id: 'liverpool', name: 'Liverpool', col: 2, row: 2, terrain: 'port', pop: 3, cap: 4, buildings: ['Cotton Docks'], desc: 'Major Atlantic port importing raw cotton and channeling slave-trade wealth into industry.' },
+      { id: 'manchester', name: 'Manchester', col: 3, row: 2, terrain: 'industrial', pop: 3, cap: 4, buildings: ['Cotton Mill'], desc: 'Rapidly growing cotton textile hub ("Cottonopolis") powered by nearby Lancashire coalfields.' },
+      { id: 'sheffield', name: 'Sheffield', col: 4, row: 2, terrain: 'coalfield', pop: 2, cap: 3, buildings: ['Iron Foundry'], desc: 'Steel and cutlery centre fueled by Pennine coal, iron ore, and water/steam power.' },
+      { id: 'birmingham', name: 'Birmingham', col: 3, row: 3, terrain: 'industrial', pop: 2, cap: 4, buildings: ['Steam Workshop'], desc: 'Midlands metalware and steam-engine hub where Boulton & Watt pioneered rotary steam.' },
+      { id: 'east_anglia', name: 'East Anglia', col: 5, row: 3, terrain: 'rural', pop: 3, cap: 3, buildings: ['Enclosure Farms'], desc: 'Agricultural region hit by land enclosures and threshing machines, sparking rural migration.' },
+      { id: 'cardiff', name: 'Cardiff & Valleys', col: 2, row: 4, terrain: 'coalfield', pop: 2, cap: 3, buildings: ['Ironworks'], desc: 'South Wales coal and iron valleys drawing migrant workers from rural Wales and England.' },
+      { id: 'midlands', name: 'Rural Midlands', col: 3, row: 4, terrain: 'rural', pop: 3, cap: 3, buildings: ['Cottage Looms'], desc: 'Traditional handloom weaving villages facing fierce competition from steam factories.' },
+      { id: 'london', name: 'London', col: 4, row: 4, terrain: 'port', pop: 4, cap: 5, buildings: ['Merchant Bank', 'Thames Docks'], desc: 'Financial capital of the British Empire, Parliament, and global trade markets.' },
+      { id: 'bristol', name: 'Bristol', col: 2, row: 5, terrain: 'port', pop: 2, cap: 3, buildings: ['Sugar Refinery'], desc: 'Western port city historically tied to the Atlantic triangular trade and colonial sugar.' }
+    ];
+
+    const SA_HEXES = [
+      { id: 'pedi_tsonga', name: 'Pedi & Tsonga', col: 5, row: 0, terrain: 'kingdom', pop: 3, cap: 4, buildings: ['Homesteads'], desc: 'Northern African societies whose young men later walked hundreds of kilometres for wages and firearms.' },
+      { id: 'pretoria', name: 'Pretoria (SAR)', col: 4, row: 1, terrain: 'boer', pop: 2, cap: 3, buildings: ['Boer Farms'], desc: 'Capital of the South African Republic (Transvaal), an agrarian Boer republic north of the Vaal.' },
+      { id: 'kuruman', name: 'Kuruman Mission', col: 2, row: 1, terrain: 'colonial_port', pop: 2, cap: 3, buildings: ['Mission Press'], desc: 'London Missionary Society station among the Tlhaping Tswana, housing Robert Moffat’s Setswana press.' },
+      { id: 'griqualand', name: 'Griqualand West', col: 2, row: 2, terrain: 'diamond', pop: 2, cap: 3, buildings: ['River Diggings'], desc: 'Disputed territory claimed by Griqua leader Nicholas Waterboer, Tswana chiefs, Boer republics, and Britain.' },
+      { id: 'kimberley', name: 'Kimberley', col: 3, row: 2, terrain: 'diamond', pop: 3, cap: 4, buildings: ['Surface Claims'], desc: 'Site of the "Big Hole" (1871), transforming overnight into Southern Africa’s second-largest settlement.' },
+      { id: 'bloemfontein', name: 'Bloemfontein (OFS)', col: 4, row: 2, terrain: 'boer', pop: 2, cap: 3, buildings: ['Wool Farms'], desc: 'Capital of the Orange Free State, contesting British annexation of the diamond fields.' },
+      { id: 'zululand', name: 'Zululand (Ulundi)', col: 5, row: 2, terrain: 'kingdom', pop: 3, cap: 4, buildings: ['Royal Homestead'], desc: 'Powerful independent Zulu Kingdom under Mpande and Cetshwayo, self-sufficient in land and cattle.' },
+      { id: 'hopetown', name: 'Hopetown / Vaal', col: 2, row: 3, terrain: 'diamond', pop: 2, cap: 3, buildings: ['Alluvial Camp'], desc: 'Site of the 1867 Eureka diamond discovery near the Orange and Vaal rivers.' },
+      { id: 'pietermaritzburg', name: 'Pietermaritzburg', col: 4, row: 3, terrain: 'colonial_port', pop: 2, cap: 3, buildings: ['Colonial Admin'], desc: 'Administrative capital of the British Colony of Natal, governing sugar estates and labour laws.' },
+      { id: 'durban', name: 'Durban / Port Natal', col: 5, row: 3, terrain: 'sugar', pop: 3, cap: 4, buildings: ['Harbour & Sugar'], desc: 'Coastal port where the SS Truro landed indentured Indian workers in 1860 for Natal sugar estates.' },
+      { id: 'port_elizabeth', name: 'Port Elizabeth', col: 3, row: 4, terrain: 'colonial_port', pop: 2, cap: 3, buildings: ['Wool & Freight Port'], desc: 'Eastern Cape port serving as a major gateway for mining machinery and diggers heading north.' },
+      { id: 'cape_town', name: 'Cape Town', col: 1, row: 5, terrain: 'colonial_port', pop: 3, cap: 4, buildings: ['Table Bay Docks'], desc: 'Capital of the British Cape Colony, banking centre, and terminus of the railway to Kimberley.' }
+    ];
+
+    const BUILDINGS = {
+      1: [
+        { name: 'Steam Mill', valid: ['industrial', 'coalfield'], costCP: 45, deltaCP: 30, deltaSSP: -10, deltaCoh: 0, capBonus: 0, desc: 'High-output steam textile/iron works (+30 CP/turn, -10% SSP).' },
+        { name: 'Back-to-Back Tenements', valid: ['industrial', 'port', 'coalfield'], costCP: 25, deltaCP: 10, deltaSSP: -12, deltaCoh: -4, capBonus: 2, desc: 'Cheap cramped worker housing (+2 Pop Cap, -12% SSP).' },
+        { name: 'Model Housing & Water', valid: ['industrial', 'port', 'coalfield', 'rural'], costCP: 40, deltaCP: 5, deltaSSP: 14, deltaCoh: 6, capBonus: 2, desc: 'Clean brick cottages & drainage (+2 Pop Cap, +14% SSP).' },
+        { name: 'Chapel & Sunday School', valid: ['industrial', 'port', 'coalfield', 'rural'], costCP: 25, deltaCP: 0, deltaSSP: 10, deltaCoh: 14, capBonus: 0, desc: 'Nonconformist chapel & literacy classes (+10% SSP, +14 Cohesion).' },
+        { name: 'Canal / Railway Spur', valid: ['industrial', 'coalfield', 'port', 'rural'], costCP: 35, deltaCP: 20, deltaSSP: 2, deltaCoh: 0, capBonus: 0, desc: 'Lowers coal and textile transport costs (+20 CP/turn).' }
+      ],
+      2: [
+        { name: 'Natal Sugar Plantation', valid: ['sugar'], costCP: 45, deltaCP: 30, deltaSSP: -10, deltaCoh: 0, capBonus: 1, desc: 'Export sugar estate dependent on indentured labour (+30 CP/turn).' },
+        { name: 'Deep-Shaft Winding Gear', valid: ['diamond'], costCP: 50, deltaCP: 35, deltaSSP: -8, deltaCoh: 0, capBonus: 0, desc: 'Steam hoists & pumps for deep "blue ground" mining (+35 CP/turn).' },
+        { name: 'Closed Worker Compound', valid: ['diamond'], costCP: 35, deltaCP: 25, deltaSSP: -16, deltaCoh: -6, capBonus: 2, desc: 'Fenced barracks curbing diamond smuggling (+2 Cap, -16% SSP).' },
+        { name: 'Mission School & Press', valid: ['colonial_port', 'kingdom', 'boer'], costCP: 30, deltaCP: 5, deltaSSP: 10, deltaCoh: 14, capBonus: 0, desc: 'Mission literacy, printing & clinic (+10% SSP, +14 Cohesion).' },
+        { name: 'Temple, Mosque & Mutual Aid', valid: ['sugar', 'colonial_port', 'diamond'], costCP: 30, deltaCP: 5, deltaSSP: 12, deltaCoh: 16, capBonus: 1, desc: 'Cultural & religious solidarity hub (+12% SSP, +16 Cohesion).' },
+        { name: 'Town Clinic & Cape Rail', valid: ['colonial_port', 'diamond', 'boer'], costCP: 40, deltaCP: 18, deltaSSP: 12, deltaCoh: 4, capBonus: 2, desc: 'Sanitation, hospital care & rail supply (+2 Cap, +12% SSP).' }
+      ]
+    };
+
+    function getPortraitSVG(type) {
+      const portraits = {
+        merchant: `<svg viewBox="0 0 100 100" class="w-full h-full"><rect width="100" height="100" fill="#d6d3d1"/><circle cx="50" cy="44" r="20" fill="#a8a29e"/><path d="M22,95 C25,70 75,70 78,95" fill="#292524"/><rect x="30" y="10" width="40" height="16" fill="#1c1917"/><rect x="22" y="24" width="56" height="4" fill="#1c1917"/><circle cx="43" cy="42" r="2.2" fill="#1c1917"/><circle cx="57" cy="42" r="2.2" fill="#1c1917"/><path d="M43,53 Q50,57 57,53" stroke="#1c1917" stroke-width="2" fill="none"/></svg>`,
+        weaver: `<svg viewBox="0 0 100 100" class="w-full h-full"><rect width="100" height="100" fill="#d6d3d1"/><circle cx="50" cy="45" r="21" fill="#a8a29e"/><path d="M20,95 C24,72 76,72 80,95" fill="#44403c"/><path d="M28,34 Q50,14 72,34" fill="#57534e"/><circle cx="43" cy="43" r="2.2" fill="#1c1917"/><circle cx="57" cy="43" r="2.2" fill="#1c1917"/><path d="M42,55 Q50,51 58,55" stroke="#1c1917" stroke-width="2" fill="none"/></svg>`,
+        reformer: `<svg viewBox="0 0 100 100" class="w-full h-full"><rect width="100" height="100" fill="#e7e5e4"/><circle cx="50" cy="44" r="20" fill="#a8a29e"/><path d="M22,95 C26,68 74,68 78,95" fill="#292524"/><polygon points="44,68 56,68 50,82" fill="#fafaf9"/><path d="M30,36 Q34,20 50,20 Q66,20 70,36" fill="#57534e"/><circle cx="43" cy="42" r="2.2" fill="#1c1917"/><circle cx="57" cy="42" r="2.2" fill="#1c1917"/><path d="M43,53 Q50,58 57,53" stroke="#1c1917" stroke-width="2" fill="none"/></svg>`,
+        child: `<svg viewBox="0 0 100 100" class="w-full h-full"><rect width="100" height="100" fill="#d6d3d1"/><circle cx="50" cy="48" r="18" fill="#a8a29e"/><path d="M26,95 C30,74 70,74 74,95" fill="#57534e"/><path d="M32,38 Q50,24 68,38" fill="#44403c"/><circle cx="44" cy="46" r="2.3" fill="#1c1917"/><circle cx="56" cy="46" r="2.3" fill="#1c1917"/><circle cx="50" cy="56" r="2.5" fill="#292524"/></svg>`,
+        preacher: `<svg viewBox="0 0 100 100" class="w-full h-full"><rect width="100" height="100" fill="#e7e5e4"/><circle cx="50" cy="43" r="19" fill="#a8a29e"/><path d="M22,95 C25,68 75,68 78,95" fill="#1c1917"/><rect x="45" y="67" width="10" height="6" fill="#ffffff"/><path d="M31,34 Q50,18 69,34" fill="#78716c"/><circle cx="43" cy="42" r="2.2" fill="#1c1917"/><circle cx="57" cy="42" r="2.2" fill="#1c1917"/><path d="M44,53 Q50,56 56,53" stroke="#1c1917" stroke-width="2" fill="none"/></svg>`,
+        zulu: `<svg viewBox="0 0 100 100" class="w-full h-full"><rect width="100" height="100" fill="#d6d3d1"/><circle cx="50" cy="46" r="20" fill="#78716c"/><ellipse cx="50" cy="27" rx="18" ry="5" fill="#1c1917"/><path d="M22,95 C26,70 74,70 78,95" fill="#44403c"/><circle cx="43" cy="44" r="2.2" fill="#1c1917"/><circle cx="57" cy="44" r="2.2" fill="#1c1917"/><path d="M43,55 Q50,58 57,55" stroke="#1c1917" stroke-width="2" fill="none"/></svg>`,
+        indian: `<svg viewBox="0 0 100 100" class="w-full h-full"><rect width="100" height="100" fill="#e7e5e4"/><circle cx="50" cy="47" r="19" fill="#8c857e"/><path d="M28,36 Q50,12 72,36 Q66,42 34,42 Z" fill="#f5f5f4" stroke="#57534e" stroke-width="1.5"/><path d="M22,95 C26,70 74,70 78,95" fill="#292524"/><circle cx="43" cy="46" r="2.2" fill="#1c1917"/><circle cx="57" cy="46" r="2.2" fill="#1c1917"/><path d="M43,56 Q50,59 57,56" stroke="#1c1917" stroke-width="2" fill="none"/></svg>`,
+        magnate: `<svg viewBox="0 0 100 100" class="w-full h-full"><rect width="100" height="100" fill="#d6d3d1"/><circle cx="50" cy="44" r="20" fill="#a8a29e"/><path d="M20,95 C24,68 76,68 80,95" fill="#1c1917"/><path d="M36,52 Q50,58 64,52" stroke="#292524" stroke-width="4" fill="none"/><circle cx="43" cy="41" r="2.2" fill="#1c1917"/><circle cx="57" cy="41" r="2.2" fill="#1c1917"/></svg>`
+      };
+      return portraits[type] || portraits.reformer;
+    }
+
+    const ROUNDS_DATA = [
+      // ROUND 1
+      {
+        round: 1, act: 1, era: '1760–1780 • Britain',
+        headline: 'Round 1: Merchant Capital & Early Textile Mills',
+        newspaper: {
+          masthead: 'THE NORTHERN STAR & MANCHESTER CHRONICLE',
+          vol: 'VOL. XIV — NO. 108', date: 'MANCHESTER, LANCASHIRE · AUTUMN 1775',
+          motto: '"Faithful Record of Industry, Labour, Parish Reform, and Empire"',
+          leadHeadline: 'WATER-FRAMES & SPINNING JENNIES TRANSFORM LANCASHIRE TEXTILE TRADE',
+          leadSub: 'Special Dispatch from our Correspondents in Liverpool, Manchester & the Midlands',
+          articles: [
+            { title: 'Atlantic Trade Wealth Fuels Mill Construction', body: 'Merchants returning from Liverpool and Bristol docks are investing fortunes gained from colonial sugar and the Atlantic trade into water-powered spinning mills along Pennine streams.' },
+            { title: 'Cottage Spinners Petition Magistrates', body: 'Hand-spinners across the Rural Midlands warn that Richard Arkwright’s water-frames produce yarn faster than twenty cottage wheels combined, threatening family livelihoods.' }
+          ],
+          notice: 'PARISH NOTICE: Trustees of the Sunday School Union invite apprentices to attend Sunday reading lessons at the Methodist Chapel.'
+        },
+        characters: [
+          {
+            id: 'r1_merchant', name: 'Alderman Vance', role: 'Liverpool Cotton Merchant', themeTag: 'Capital', portrait: 'merchant',
+            bioEra: 'c. 1735–1802 • Liverpool & Lancashire', bioCulture: 'Atlantic Mercantile & Banking Class',
+            bioStory: 'Representative of British merchants who accumulated capital through transatlantic trade and reinvested profits into early textile machinery and canals.',
+            bioSignificance: 'Illustrates how global trade wealth financed Britain’s early Industrial Revolution (CAPS Grade 8 Term 1).',
+            quote: '"Ships from the Atlantic bring raw cotton bales to Liverpool. Invest in water-powered mills now and triple our yarn exports!"',
+            choices: [
+              { text: 'Back rapid factory expansion (+25 CP, -8% SSP, +10 HIP)', stance: 'Capitalist', cp: 25, ssp: -8, hip: 10, coh: 0 },
+              { text: 'Pair mill growth with village putting-out contracts (+12 CP, +4% SSP, +12 HIP)', stance: 'Balanced', cp: 12, ssp: 4, hip: 12, coh: 4 }
+            ]
+          },
+          {
+            id: 'r1_weaver', name: 'Hannah Crompton', role: 'Midlands Cottage Spinner', themeTag: 'Social Impact', portrait: 'weaver',
+            bioEra: 'c. 1750–1815 • Rural Midlands', bioCulture: 'Cottage Industry & Parish Guilds',
+            bioStory: 'Before factories, entire families spun wool and cotton at home while farming small plots. Mechanisation broke the rhythm of household production.',
+            bioSignificance: 'Shows the transition from domestic cottage industry to centralised factory labour.',
+            quote: '"In our cottage, we worked at our own pace beside our children. These giant water-frames are emptying whole villages!"',
+            choices: [
+              { text: 'Fund parish loom co-operatives & fair yarn rates (-5 CP, +12% SSP, +12 HIP)', stance: 'Protective', cp: -5, ssp: 12, hip: 12, coh: 8 },
+              { text: 'Offer relocation stipends to new mill towns (+10 CP, +2% SSP, +10 HIP)', stance: 'Transition', cp: 10, ssp: 2, hip: 10, coh: 2 }
+            ]
+          },
+          {
+            id: 'r1_preacher', name: 'Rev. John Wesley (Circle)', role: 'Methodist Chapel Preacher', themeTag: 'Religion & Literacy', portrait: 'preacher',
+            bioEra: '1703–1791 • Industrialising Britain', bioCulture: 'Nonconformist Methodism & Sunday Schools',
+            bioStory: 'Methodist chapels spread rapidly in new mining and mill districts neglected by older parish churches, teaching working people to read and organise.',
+            bioSignificance: 'Highlights the role of religion and Sunday schools in working-class literacy and community cohesion.',
+            quote: '"Where new towns spring up without schools or chapels, families lose hope. Let us open Sunday schools for working children."',
+            choices: [
+              { text: 'Support Chapel Sunday Schools (-5 CP, +8% SSP, +12 HIP, +12 Cohesion)', stance: 'Community', cp: -5, ssp: 8, hip: 12, coh: 12 }
+            ]
+          }
+        ],
+        insight: {
+          question: 'How did Britain’s Atlantic trade contribute to the start of the Industrial Revolution?',
+          options: [
+            'Profits from the slave trade and colonial plantations provided capital to fund inventions and factories.',
+            'Britain banned all overseas trade in 1760 to focus only on local farming.',
+            'Colonies supplied Britain with free coal and steam locomotives.'
+          ],
+          correct: 0,
+          explanation: 'Wealth accumulated by merchants in ports like Liverpool and Bristol funded early mills, canals, and steam inventions.'
+        }
+      },
+      // ROUND 2
+      {
+        round: 2, act: 1, era: '1780–1815 • Britain',
+        headline: 'Round 2: Steam Power, Coalfields & Iron Foundries',
+        newspaper: {
+          masthead: 'THE BIRMINGHAM GAZETTE & IRON TIMES',
+          vol: 'VOL. XXII — NO. 412', date: 'BIRMINGHAM · SPRING 1802',
+          motto: '"Commerce, Steam Engineering, and National Industry"',
+          leadHeadline: 'WATT STEAM ENGINES FREE MILLS FROM RIVERS; COAL TOWNS BOOM',
+          leadSub: 'Canals Link Midlands Ironworks to Liverpool & London Markets',
+          articles: [
+            { title: 'Shift to Coalfields Reshapes Map', body: 'With rotary steam engines burning coal rather than relying on waterwheels, new factories cluster tightly around Manchester, Sheffield, and South Wales.' },
+            { title: 'Deep Pit Hazards Alarm Colliers', body: 'Miners descending deeper shafts face roof collapses and deadly marsh gas ("firedamp") as coal demand doubles.' }
+          ],
+          notice: 'CANAL NOTICE: Barges carrying coal from Lancashire pits now reach Manchester in half a day.'
+        },
+        characters: [
+          {
+            id: 'r2_engineer', name: 'Matthew Boulton (Circle)', role: 'Soho Steam Foundry Partner', themeTag: 'Technology', portrait: 'merchant',
+            bioEra: '1728–1809 • Birmingham', bioCulture: 'Lunar Society & Industrial Engineering',
+            bioStory: 'Partnered with James Watt in Birmingham to manufacture rotary steam engines that powered cotton mills, collieries, and ironworks across Britain.',
+            bioSignificance: 'Demonstrates why industry shifted from rural rivers to coalfield cities.',
+            quote: '"Steam power knows no dry summer! Build near the coalfields and link your foundries by canal."',
+            choices: [
+              { text: 'Run 24-hour coal & steam shifts (+30 CP, -12% SSP, +10 HIP)', stance: 'Max Output', cp: 30, ssp: -12, hip: 10, coh: 0 },
+              { text: 'Invest in ventilation shafts & canal links (+15 CP, +4% SSP, +12 HIP)', stance: 'Safe Growth', cp: 15, ssp: 4, hip: 12, coh: 2 }
+            ]
+          },
+          {
+            id: 'r2_miner', name: 'Dai Evans', role: 'South Wales Collier', themeTag: 'Labour', portrait: 'weaver',
+            bioEra: 'c. 1775–1838 • Merthyr Tydfil & Cardiff', bioCulture: 'Welsh Chapel & Mining Brotherhood',
+            bioStory: 'Thousands migrated into Welsh valleys to hew coal and smelt iron under grueling, hazardous underground conditions.',
+            bioSignificance: 'Illustrates the human cost of coal extraction that fueled British steam power.',
+            quote: '"We hew the coal that drives the empire’s engines, yet choke on coal dust in unventilated seams!"',
+            choices: [
+              { text: 'Fund pit timbering & safety lamps (-10 CP, +12% SSP, +12 HIP)', stance: 'Safety First', cp: -10, ssp: 12, hip: 12, coh: 6 }
+            ]
+          }
+        ],
+        insight: {
+          question: 'Why did industrial towns like Manchester and Birmingham grow rapidly after James Watt improved the steam engine?',
+          options: [
+            'Factories no longer needed fast-flowing rural rivers and moved close to coal mines for cheap fuel.',
+            'Steam engines ran purely on seawater along the south coast.',
+            'Parliament outlawed all factories in London.'
+          ],
+          correct: 0,
+          explanation: 'Coal-fired steam engines allowed factories to operate year-round near coalfields and transport hubs.'
+        }
+      },
+      // ROUND 3
+      {
+        round: 3, act: 1, era: '1815–1830 • Britain',
+        headline: 'Round 3: Rapid Urbanisation, Slums & Reform',
+        newspaper: {
+          masthead: 'THE MANCHESTER GUARDIAN & REFORMER',
+          vol: 'VOL. IX — NO. 88', date: 'MANCHESTER · NOVEMBER 1828',
+          motto: '"Public Health, Civic Duty, and Honest Reporting"',
+          leadHeadline: 'OVERCROWDED BACK-TO-BACK TENEMENTS SPARK CHOLERA FEARS',
+          leadSub: 'Medical Officers Warn of Polluted Rivers and Unpaved Alleys',
+          articles: [
+            { title: 'Ten Families Share Single Street Pump', body: 'Rapid rural-to-urban migration has overwhelmed town housing. Speculative builders erect windowless back-to-back rows beside smoking mill chimneys.' },
+            { title: 'New Lanark Experiment Draws Visitors', body: 'Reformer Robert Owen demonstrates that clean housing, fair store prices, and schools raise both worker health and productivity.' }
+          ],
+          notice: 'BOARD OF HEALTH: Boil river water and clear courtyard cesspits to prevent fever outbreaks.'
+        },
+        characters: [
+          {
+            id: 'r3_owen', name: 'Robert Owen', role: 'Social Reformer (New Lanark)', themeTag: 'Reform', portrait: 'reformer',
+            bioEra: '1771–1858 • Wales & Scotland', bioCulture: 'Utopian Socialism & Cooperative Reform',
+            bioStory: 'Managed the New Lanark cotton mills in Scotland, proving that shorter hours, decent housing, and schooling for children improved lives without ruining profits.',
+            bioSignificance: 'Key historical figure demonstrating alternatives to factory exploitation (unlocks Advisor Card).',
+            quote: '"Treat workers with dignity, build clean homes and schools, and both society and industry will flourish!"',
+            choices: [
+              { text: 'Adopt Robert Owen’s model housing & schooling (-10 CP, +16% SSP, +15 HIP, +10 Coh)', stance: 'Model Reform', cp: -10, ssp: 16, hip: 15, coh: 10, advisor: 'Robert Owen' },
+              { text: 'Add basic street drainage & water pumps (+5 CP, +6% SSP, +10 HIP)', stance: 'Incremental', cp: 5, ssp: 6, hip: 10, coh: 2 }
+            ]
+          },
+          {
+            id: 'r3_landlord', name: 'Mr. Grimsby', role: 'Speculative Tenement Builder', themeTag: 'Urbanisation', portrait: 'merchant',
+            bioEra: 'c. 1780–1845 • Industrial North', bioCulture: 'Unregulated Urban Property Speculation',
+            bioStory: 'Before public health acts, private landlords built cheap back-to-back brick houses without toilets or clean water to maximize rental returns.',
+            bioSignificance: 'Explains why rapid urbanisation caused severe overcrowding and disease.',
+            quote: '"Workers need cheap rooms within walking distance of the mill bell—not expensive sewers!"',
+            choices: [
+              { text: 'Allow dense back-to-back tenements (+25 CP, -15% SSP, +8 HIP)', stance: 'Slum Profit', cp: 25, ssp: -15, hip: 8, coh: -5 }
+            ]
+          }
+        ],
+        insight: {
+          question: 'Which conditions caused cholera and typhus to spread rapidly in 19th-century British industrial towns?',
+          options: [
+            'Overcrowded back-to-back housing, open sewage, and contaminated drinking water.',
+            'Too many public parks and wide paved boulevards.',
+            'Strict quarantine laws at every railway station.'
+          ],
+          correct: 0,
+          explanation: 'Unplanned urban growth left thousands living in cramped tenements with raw sewage seeping into water pumps.'
+        }
+      },
+      // ROUND 4
+      {
+        round: 4, act: 1, era: '1830–1833 • Britain',
+        headline: 'Round 4: Child Labour & Household Survival',
+        newspaper: {
+          masthead: 'THE VOICE OF THE PEOPLE & FACTORY CHRONICLE',
+          vol: 'VOL. IV — NO. 31', date: 'LEEDS, YORKSHIRE · MARCH 1832',
+          motto: '"Justice for the Weak and Truth Before Parliament"',
+          leadHeadline: 'SADLER COMMITTEE EXPOSES 14-HOUR SHIFTS FOR CHILD PIECERS',
+          leadSub: 'Lord Ashley Demands Legal Limits on Mill & Mine Child Employment',
+          articles: [
+            { title: 'Testimony from the Spinning Rooms', body: 'Children as young as seven crawl beneath moving looms as "scavengers" to sweep loose cotton, risking severe injury when exhaustion sets in.' },
+            { title: 'Parents Caught in Poverty Trap', body: 'With adult weaver wages depressed, many urban families rely on children’s pennies simply to pay rent and buy bread.' }
+          ],
+          notice: 'PARLIAMENTARY PETITION: Sign the Ten Hours Bill petition at your local chapel or union hall.'
+        },
+        characters: [
+          {
+            id: 'r4_child', name: 'Tommy (Age 9)', role: 'Cotton Mill "Piecer"', themeTag: 'Child Labour', portrait: 'child',
+            bioEra: 'c. 1823–1890 • Lancashire Mills', bioCulture: 'Working-Class Childhood',
+            bioStory: 'Child "piecers" walked up to 20 miles a day tying broken threads on spinning mules, while "trappers" sat alone in dark coal mine tunnels opening air doors.',
+            bioSignificance: 'Central CAPS Grade 8 case study on child labour during the Industrial Revolution.',
+            quote: '"The overlooker beats us if we nod off at 5 in the morning, sir—but without my three shillings, mother cannot pay the rent."',
+            choices: [
+              { text: 'Ban under-13 labour & fund half-time school (-12 CP, +15% SSP, +15 HIP, +8 Coh)', stance: 'Protect Children', cp: -12, ssp: 15, hip: 15, coh: 8 },
+              { text: 'Keep children on 13-hour shifts to cut costs (+25 CP, -18% SSP, +8 HIP)', stance: 'Exploit Labour', cp: 25, ssp: -18, hip: 8, coh: -6 }
+            ]
+          },
+          {
+            id: 'r4_ashley', name: 'Lord Ashley (Shaftesbury)', role: 'Evangelical Factory Reformer', themeTag: 'Religion & Law', portrait: 'reformer',
+            bioEra: '1801–1885 • British Parliament', bioCulture: 'Evangelical Christian Social Reform',
+            bioStory: 'Driven by Christian moral conviction, Lord Ashley championed the 1833 Factory Act, 1842 Mines Act, and Ragged Schools for impoverished children.',
+            bioSignificance: 'Shows how religious and parliamentary reformers campaigned for protective labour laws.',
+            quote: '"No nation’s wealth can be blessed while built upon the broken bodies of young children in mills and dark pits."',
+            choices: [
+              { text: 'Back the 1833 Factory Act & inspectors (-5 CP, +12% SSP, +14 HIP, +8 Coh)', stance: 'Legislative Reform', cp: -5, ssp: 12, hip: 14, coh: 8 }
+            ]
+          }
+        ],
+        insight: {
+          question: 'Why did many impoverished British parents send their young children to work in mills and coal mines?',
+          options: [
+            'Adult wages were too low to cover urban rent and food, making children’s wages essential for survival.',
+            'Children were paid higher wages than adult engineers.',
+            'All schools in Britain were closed by royal decree.'
+          ],
+          correct: 0,
+          explanation: 'Low adult wages forced working-class families to depend on every family member earning a wage.'
+        }
+      },
+      // ROUND 5
+      {
+        round: 5, act: 1, era: '1811–1840s • Britain',
+        headline: 'Round 5: Worker Resistance, Luddites & Trade Unions',
+        newspaper: {
+          masthead: 'THE POOR MAN’S GUARDIAN & UNION ADVOCATE',
+          vol: 'VOL. VII — NO. 154', date: 'LONDON & DORSET · SPRING 1834',
+          motto: '"Knowledge is Power — Combine for Fair Wages"',
+          leadHeadline: 'TOLPUDDLE FARM WORKERS SENTENCED TO TRANSPORTATION OVER UNION OATH',
+          leadSub: 'Mass Protests Erupt Across London Following Luddite & Swing Unrest',
+          articles: [
+            { title: 'From Frame-Breaking to Trade Unions', body: 'While earlier Luddites and Captain Swing protesters smashed machines that stole their jobs, workers now form peaceful trade unions to bargain collectively.' },
+            { title: 'Methodist Lay Preachers Lead Tolpuddle Union', body: 'George Loveless and fellow Dorset farm labourers formed a friendly society after wages were cut to 7 shillings a week.' }
+          ],
+          notice: 'GATE WARNING: Round 5 concludes Act I. Ensure Total Score >= Gate Threshold and Stability >= 20%!'
+        },
+        characters: [
+          {
+            id: 'r5_ludd', name: 'Ned Ludd (Spokesperson)', role: 'Luddite Handloom Protestor', themeTag: 'Resistance', portrait: 'weaver',
+            bioEra: '1811–1816 • Nottingham & Yorkshire', bioCulture: 'Artisan Machine-Breaking Movement',
+            bioStory: 'Named after mythical leader Ned Ludd, skilled weavers smashed wide-frame looms that employers used to slash wages and produce inferior cloth.',
+            bioSignificance: 'Illustrates early violent worker resistance to unregulated mechanisation.',
+            quote: '"When machines are used to starve skilled families, our hammers will answer!"',
+            choices: [
+              { text: 'Negotiate wage floors instead of sending troops (-5 CP, +10% SSP, +14 HIP)', stance: 'Conciliation', cp: -5, ssp: 10, hip: 14, coh: 4 },
+              { text: 'Deploy militia to crush protests (+20 CP, -18% SSP, +8 HIP)', stance: 'Crackdown', cp: 20, ssp: -18, hip: 8, coh: -6 }
+            ]
+          },
+          {
+            id: 'r5_loveless', name: 'George Loveless', role: 'Tolpuddle Martyr & Preacher', themeTag: 'Trade Unions & Faith', portrait: 'preacher',
+            bioEra: '1797–1874 • Tolpuddle, Dorset', bioCulture: 'Methodist Lay Preacher & Trade Union Pioneer',
+            bioStory: 'A devout Methodist lay preacher who organised agricultural workers into a union to resist starvation wages, resulting in his transportation to Australia before public outcry won a pardon.',
+            bioSignificance: 'Connects religious conscience with the birth of modern trade unions.',
+            quote: '"We injure no man; we unite peacefully in faith and brotherhood so our families may eat honest bread."',
+            choices: [
+              { text: 'Recognise peaceful Trade Unions (-8 CP, +16% SSP, +15 HIP, +10 Coh)', stance: 'Union Rights', cp: -8, ssp: 16, hip: 15, coh: 10, advisor: 'Early Trade Unionist' }
+            ]
+          }
+        ],
+        insight: {
+          question: 'How did the methods of early Trade Unions differ from those of the Luddites?',
+          options: [
+            'Trade Unions organised workers collectively to negotiate wages and laws, whereas Luddites smashed machines.',
+            'Trade Unions only represented wealthy factory owners.',
+            'Luddites campaigned in Parliament while Trade Unions burned down railways.'
+          ],
+          correct: 0,
+          explanation: 'Trade unions shifted worker resistance from machine-breaking toward collective bargaining and legal reform.'
+        }
+      },
+      // ROUND 6
+      {
+        round: 6, act: 2, era: '1860 • Southern Africa',
+        headline: 'Round 6: Southern Africa in 1860 & Natal Sugar',
+        newspaper: {
+          masthead: 'THE NATAL WITNESS & CAPE COMMERCIAL ADVERTISER',
+          vol: 'VOL. XV — NO. 720', date: 'PIETERMARITZBURG & DURBAN · OCT 1860',
+          motto: '"Intelligence from the Colonies, Interior Republics & Kingdoms"',
+          leadHeadline: 'NATAL COASTAL SUGAR ESTATES EXPAND AS EMPIRE DEMANDS SWEETNESS',
+          leadSub: 'Independent Zulu Kingdom Holds Firm North of the Thukela River',
+          articles: [
+            { title: 'Patchwork of Polities in 1860', body: 'Southern Africa comprises the British Cape and Natal colonies, the Boer republics (OFS and SAR), Griqua and Tswana territories, and powerful independent African kingdoms.' },
+            { title: 'Labour Shortage on Natal Plantations', body: 'British planters complain that Zulu homesteaders refuse low-paid cane cutting because they possess fertile land and cattle of their own.' }
+          ],
+          notice: 'SHIPPING INTELLIGENCE: The barque SS Truro is expected at Port Natal from Madras with indentured labourers.'
+        },
+        characters: [
+          {
+            id: 'r6_induna', name: 'Induna kaMpande', role: 'Zulu Royal Councillor', themeTag: 'Independent Kingdom', portrait: 'zulu',
+            bioEra: 'c. 1820–1885 • Zulu Kingdom', bioCulture: 'Zulu Homestead Economy & Ancestral Stewardship',
+            bioStory: 'Representing the independent Zulu Kingdom in 1860, where households farmed sorghum and maize and herded cattle without needing colonial cash wages.',
+            bioSignificance: 'Explains why Natal planters turned to India when independent African kingdoms resisted wage labour.',
+            quote: '"Our people have cattle, grazing hills, and homesteads under the King. Why should we toil on planters’ cane fields for pennies?"',
+            choices: [
+              { text: 'Respect Zulu sovereignty & trade fairly (+15 CP, +12% SSP, +15 HIP, +8 Coh)', stance: 'Diplomatic Trade', cp: 15, ssp: 12, hip: 15, coh: 8 },
+              { text: 'Impose heavy hut taxes to force wage labour (+25 CP, -15% SSP, +10 HIP)', stance: 'Tax Coercion', cp: 25, ssp: -15, hip: 10, coh: -5 }
+            ]
+          },
+          {
+            id: 'r6_planter', name: 'George Thompson', role: 'Natal Coastal Sugar Planter', themeTag: 'Colonial Economy', portrait: 'merchant',
+            bioEra: 'c. 1825–1892 • Victoria County, Natal', bioCulture: 'British Settler Plantation Enterprise',
+            bioStory: 'Settler planters along Natal’s humid coast grew sugarcane for British markets and lobbied the colonial government to import indentured workers from India.',
+            bioSignificance: 'Links British industrial consumer demand for sugar directly to Natal labour policies.',
+            quote: '"British cities buy every ton of sugar we crush, yet cane rots in the fields without steady plantation labour!"',
+            choices: [
+              { text: 'Invest in coastal sugar mills & harbour links (+25 CP, -5% SSP, +10 HIP)', stance: 'Estate Expansion', cp: 25, ssp: -5, hip: 10, coh: 0 }
+            ]
+          }
+        ],
+        insight: {
+          question: 'Why did British sugar planters in Natal struggle to recruit local Zulu workers in 1860?',
+          options: [
+            'The Zulu Kingdom was still independent, and Zulu families had their own land and cattle to support themselves.',
+            'Sugarcane could only be harvested during snowstorms.',
+            'The British government banned Zulu people from entering Natal.'
+          ],
+          correct: 0,
+          explanation: 'Because the Zulu Kingdom remained independent and self-sufficient in 1860, homesteaders had no economic need for harsh, low-paid plantation work.'
+        }
+      },
+      // ROUND 7
+      {
+        round: 7, act: 2, era: '1860–1875 • Natal & India',
+        headline: 'Round 7: Indentured & "Passenger" Indians in Natal',
+        newspaper: {
+          masthead: 'THE NATAL MERCURY & INDIAN OCEAN DISPATCH',
+          vol: 'VOL. XVIII — NO. 904', date: 'PORT NATAL (DURBAN) · NOVEMBER 1869',
+          motto: '"Shipping, Agriculture, and Colonial Commerce"',
+          leadHeadline: 'SS TRURO LEGACY: INDENTURED WORKERS & "PASSENGER" MERCHANTS SHAPE NATAL',
+          leadSub: 'Temples, Mosques and Market Gardens Flourish Along the Coast',
+          articles: [
+            { title: 'Five-Year Indenture Contracts', body: 'Since November 1860, thousands of workers from Madras and Calcutta have laboured on sugar estates under strict 5-year contracts before earning small plots as market gardeners.' },
+            { title: 'Arrival of "Passenger" Indians', body: 'From 1869, merchants paying their own ship fares establish shops in Durban, Pietermaritzburg, and inland towns.' }
+          ],
+          notice: 'COMMUNITY NOTICE: Hindu temple committees and Muslim traders establish mutual-aid schools in Durban.'
+        },
+        characters: [
+          {
+            id: 'r7_indentured', name: 'Ramasamy Naidoo', role: 'SS Truro Indentured Worker', themeTag: 'Indentured Labour', portrait: 'indian',
+            bioEra: 'Arrived Nov 1860 • Madras to Natal', bioCulture: 'Tamil & Telugu Hindu Heritage & Mutual Aid',
+            bioStory: 'One of over 150,000 indentured workers shipped from British India to Natal between 1860 and 1911. After completing harsh 5-year contracts, many became market gardeners and artisans.',
+            bioSignificance: 'Core CAPS Grade 8 topic on indentured Indian labour in Natal.',
+            quote: '"We crossed the kala pani on five-year contracts. Harsh overseers dock our rations, yet our temples and families endure."',
+            choices: [
+              { text: 'Honour 5-year contracts & lease market-garden land (+15 CP, +14% SSP, +15 HIP, +10 Coh)', stance: 'Fair Settlement', cp: 15, ssp: 14, hip: 15, coh: 10 },
+              { text: 'Enforce strict estate passes & wage deductions (+30 CP, -16% SSP, +10 HIP)', stance: 'Harsh Indenture', cp: 30, ssp: -16, hip: 10, coh: -4 }
+            ]
+          },
+          {
+            id: 'r7_passenger', name: 'Aboobaker Amod', role: '"Passenger" Indian Merchant', themeTag: 'Trade & Faith', portrait: 'indian',
+            bioEra: 'c. 1845–1887 • Porbandar to Durban', bioCulture: 'Gujarati Muslim Mercantile & Mosque Community',
+            bioStory: 'Paid his own passage to Natal in the early 1870s, opening successful wholesale and retail stores that supplied settlers, African communities, and diggers.',
+            bioSignificance: 'Distinguishes free "Passenger" Indian merchants from contract indentured labourers.',
+            quote: '"Unlike indentured workers, we paid our own fare to open honest trade linking Durban’s harbour to inland towns."',
+            choices: [
+              { text: 'Partner with Passenger merchants on inland trade (+22 CP, +8% SSP, +14 HIP, +8 Coh)', stance: 'Commercial Alliance', cp: 22, ssp: 8, hip: 14, coh: 8 }
+            ]
+          }
+        ],
+        insight: {
+          question: 'How did "Passenger" Indians differ from "Indentured" Indian workers in Natal?',
+          options: [
+            'Passenger Indians paid their own travel fares and came freely as traders and merchants, not under 5-year plantation contracts.',
+            'Passenger Indians worked exclusively in Kimberley underground diamond mines.',
+            'Indentured workers arrived by railway from Cairo.'
+          ],
+          correct: 0,
+          explanation: 'Indentured labourers arrived under binding 5-year contracts from 1860, while Passenger Indians paid their own passage from 1869 onward.'
+        }
+      },
+      // ROUND 8
+      {
+        round: 8, act: 2, era: '1867–1871 • Diamond Rush',
+        headline: 'Round 8: Diamond Discovery & Griqualand West Claims',
+        newspaper: {
+          masthead: 'THE DIAMOND FIELD NEWS & GRIQUALAND CHRONICLE',
+          vol: 'VOL. I — NO. 19', date: 'NEW RUSH (KIMBERLEY) · OCTOBER 1871',
+          motto: '"From the Vaal and Orange River Diggings"',
+          leadHeadline: 'BRITAIN ANNEXES GRIQUALAND WEST AS THOUSANDS RUSH TO "BIG HOLE"',
+          leadSub: 'Competing Claims of Griqua, Tswana, Boer Republics & Diggers Spark Dispute',
+          articles: [
+            { title: 'From Eureka to Colesberg Kopje', body: 'Following the 1867 Eureka find near Hopetown and the 1869 Star of South Africa, diggers swarm onto Colesberg Kopje under the "one person, one claim" rule.' },
+            { title: 'Mission Station Witnesses Rush', body: 'At Kuruman Mission, Rev. Robert Moffat’s Setswana printing press and mission school observe rapid upheaval as ox-wagons pass northward.' }
+          ],
+          notice: 'CLAIM INSPECTOR: All diggers must register 31x31 ft claims at the Griqualand West Magistrate Office.'
+        },
+        characters: [
+          {
+            id: 'r8_waterboer', name: 'Nicholas Waterboer', role: 'Griqua Kaptein (Griqualand West)', themeTag: 'Land & Sovereignty', portrait: 'zulu',
+            bioEra: '1819–1896 • Griquatown', bioCulture: 'Griqua Christian & Pastoral Community',
+            bioStory: 'Griqua leader whose territory encompassed the rich diamond fields. Britain used Waterboer’s claim to justify annexing Griqualand West in 1871 before sidelining Griqua land rights.',
+            bioSignificance: 'Highlights competing African, Griqua, Boer, and British claims to the diamond fields.',
+            quote: '"These diamond plains belong to our Griqua people—yet British officials annex our land while ignoring our treaties!"',
+            choices: [
+              { text: 'Protect Griqua & Black claim-holders’ rights (+12 CP, +14% SSP, +15 HIP, +8 Coh)', stance: 'Equitable Claims', cp: 12, ssp: 14, hip: 15, coh: 8 },
+              { text: 'Back discriminatory laws stripping Black diggers of claims (+32 CP, -18% SSP, +10 HIP)', stance: 'Exclusionary', cp: 32, ssp: -18, hip: 10, coh: -6 }
+            ]
+          },
+          {
+            id: 'r8_moffat', name: 'Rev. Robert Moffat', role: 'Kuruman Missionary & Translator', themeTag: 'Mission & Literacy', portrait: 'preacher',
+            bioEra: '1795–1883 • Kuruman Mission', bioCulture: 'London Missionary Society & Setswana Printing',
+            bioStory: 'Established the Kuruman mission station, translated the Bible into Setswana, and operated one of Southern Africa’s earliest printing presses, training African teachers and interpreters.',
+            bioSignificance: 'Represents missionary education, printing, and cultural encounters on the diamond frontier.',
+            quote: '"Our Setswana press at Kuruman teaches literacy so local communities can read the treaties being signed around them."',
+            choices: [
+              { text: 'Support Kuruman mission school & legal literacy (-5 CP, +10% SSP, +15 HIP, +12 Coh)', stance: 'Education & Press', cp: -5, ssp: 10, hip: 15, coh: 12 }
+            ]
+          }
+        ],
+        insight: {
+          question: 'Why did Britain annex Griqualand West in 1871 shortly after diamonds were discovered?',
+          options: [
+            'To gain imperial control and tax revenue over the world’s richest diamond fields, overriding Griqua, Tswana, and Boer claims.',
+            'Because Griqualand West had the best deep-water ocean harbour in Africa.',
+            'To return all diamond mines to the Dutch East India Company.'
+          ],
+          correct: 0,
+          explanation: 'Britain annexed Griqualand West to secure control of the lucrative Kimberley diamond deposits.'
+        }
+      },
+      // ROUND 9
+      {
+        round: 9, act: 2, era: '1875–1885 • Deep Mining',
+        headline: 'Round 9: Deep-Level Mining, Migrant Labour & Compounds',
+        newspaper: {
+          masthead: 'THE KIMBERLEY INDEPENDENT & MINING RECORD',
+          vol: 'VOL. VI — NO. 244', date: 'KIMBERLEY · AUGUST 1882',
+          motto: '"Deep Shafts, Steam Machinery, and Labour Regulation"',
+          leadHeadline: 'ROADWAYS COLLAPSE IN "BIG HOLE" AS DEEP BLUE GROUND DEMANDS STEAM PUMPS',
+          leadSub: 'Mine Companies Introduce Fenced Closed Compounds for Migrant Workers',
+          articles: [
+            { title: 'End of the Small Individual Digger', body: 'Flooding pits and falling rock walls bankrupt individual diggers who cannot afford expensive steam winding gear and pumps.' },
+            { title: 'Migrant Labour & Closed Compounds', body: 'Tens of thousands of African workers walk from Pedi, Sotho, Tsonga, and Cape regions to earn wages for cattle or firearms, housed inside closed compounds.' }
+          ],
+          notice: 'COMPOUND REGULATION: Contract workers must remain inside fenced barracks for the full 3-to-6 month term.'
+        },
+        characters: [
+          {
+            id: 'r9_migrant', name: 'Sekhukhune’s Envoy', role: 'Pedi Migrant Mine Worker', themeTag: 'Migrant Labour', portrait: 'zulu',
+            bioEra: '1870s–1880s • Sekhukhuneland to Kimberley', bioCulture: 'Pedi Homestead & Migrant Labour System',
+            bioStory: 'Young men from across Southern Africa walked hundreds of miles to Kimberley to earn cash for bridewealth (lobola), ploughs, or firearms, enduring dangerous shafts and closed compounds.',
+            bioSignificance: 'Explains the origins of Southern Africa’s migrant labour and closed compound system.',
+            quote: '"We walked forty days from the north to earn wages. Now high fences lock us in compounds and company stores take our pay!"',
+            choices: [
+              { text: 'Improve compound sanitation, hospital care & wage remittance (-5 CP, +15% SSP, +15 HIP, +8 Coh)', stance: 'Worker Welfare', cp: -5, ssp: 15, hip: 15, coh: 8 },
+              { text: 'Enforce strict closed compounds & strip searches (+35 CP, -20% SSP, +10 HIP)', stance: 'Compound Control', cp: 35, ssp: -20, hip: 10, coh: -6 }
+            ]
+          },
+          {
+            id: 'r9_barnato', name: 'Barney Barnato', role: 'Kimberley Central Mining Magnate', themeTag: 'Deep Mining Capital', portrait: 'magnate',
+            bioEra: '1851–1897 • London to Kimberley', bioCulture: 'Kimberley Diamond Syndicate',
+            bioStory: 'Arrived in Kimberley with little money and built the powerful Kimberley Central Mining Company by buying up flooded claims and installing steam pumping machinery.',
+            bioSignificance: 'Key figure in the transition from small diggers to large joint-stock mining companies.',
+            quote: '"One man with a bucket cannot pump out a 400-foot flooded pit! Only big companies with steam engines can mine blue ground."',
+            choices: [
+              { text: 'Consolidate flooded claims with steam pumps (+28 CP, -4% SSP, +12 HIP)', stance: 'Company Scale', cp: 28, ssp: -4, hip: 12, coh: 0 }
+            ]
+          }
+        ],
+        insight: {
+          question: 'What were the two main reasons mine owners introduced closed compounds in Kimberley?',
+          options: [
+            'To stop workers from smuggling diamonds (IDB) and to maintain strict control over cheap contract labour.',
+            'To give workers free luxury apartments with unlimited travel.',
+            'To protect workers from polar bears in the Karoo.'
+          ],
+          correct: 0,
+          explanation: 'Closed compounds prevented Illicit Diamond Buying (smuggling) and controlled African migrant workers for the duration of their contracts.'
+        }
+      },
+      // ROUND 10
+      {
+        round: 10, act: 2, era: '1888 • Monopoly',
+        headline: 'Round 10: Rhodes, Barnato & The De Beers Monopoly',
+        newspaper: {
+          masthead: 'THE CAPE ARGUS & DIAMOND FIELDS TELEGRAPH',
+          vol: 'VOL. XXXII — NO. 1888', date: 'KIMBERLEY & CAPE TOWN · MARCH 1888',
+          motto: '"Imperial Commerce, Railways, and Global Markets"',
+          leadHeadline: 'RHODES & BARNATO MERGE CLAIMS TO FORM DE BEERS CONSOLIDATED MINES',
+          leadSub: 'Single Monopoly Now Controls 90% of World Diamond Production and Prices',
+          articles: [
+            { title: 'Eliminating Competition to Keep Prices High', body: 'With Rothschild banking backing, Cecil John Rhodes buys out Barnato’s Kimberley Central shares with a famous £5.3 million cheque, creating a global diamond monopoly.' },
+            { title: 'From Britain’s Mills to South African Mines', body: 'Railways now link Kimberley directly to Cape Town docks, cementing the industrial and mineral revolution across Southern Africa.' }
+          ],
+          notice: 'FINAL ROUND NOTICE: Resolve Round 10 to complete your CAPS Grade 8 simulation and view your Social Legacy!'
+        },
+        characters: [
+          {
+            id: 'r10_rhodes', name: 'Cecil John Rhodes', role: 'Founder, De Beers Consolidated Mines', themeTag: 'Monopoly & Empire', portrait: 'magnate',
+            bioEra: '1853–1902 • Britain & Cape Colony', bioCulture: 'British Imperialism & Monopoly Capitalism',
+            bioStory: 'Used profits from Kimberley pumping contracts and Rothschild loans to buy out rival claims, forming De Beers in 1888 and later becoming Prime Minister of the Cape Colony.',
+            bioSignificance: 'Exemplifies monopoly capitalism and the link between mineral wealth and imperial politics.',
+            quote: '"If we control the entire supply of diamonds, we control the world price—and gain the wealth to build railways north!"',
+            choices: [
+              { text: 'Form total De Beers monopoly & restrict output (+45 CP, -15% SSP, +15 HIP)', stance: 'Total Monopoly', cp: 45, ssp: -15, hip: 15, coh: -4 },
+              { text: 'Pair company consolidation with public royalties & safety (+22 CP, +12% SSP, +16 HIP, +6 Coh)', stance: 'Regulated Company', cp: 22, ssp: 12, hip: 16, coh: 6 }
+            ]
+          },
+          {
+            id: 'r10_civic', name: 'Olive Schreiner (Voice)', role: 'Cape Writer & Social Critic', themeTag: 'Social Justice', portrait: 'reformer',
+            bioEra: '1855–1920 • Cape Colony & Kimberley', bioCulture: 'South African Literature & Anti-Monopoly Critique',
+            bioStory: 'Lived in Kimberley during the diamond rush and became a fierce critic of monopoly capitalism, racial injustice, and Rhodes’s political influence.',
+            bioSignificance: 'Provides a contemporary Southern African voice questioning the social cost of mining monopolies.',
+            quote: '"Great fortunes are shipped from Kimberley to London, yet the workers who dug the earth have neither votes nor fair wages."',
+            choices: [
+              { text: 'Invest diamond taxes into schools, clinics & worker rights (+5 CP, +18% SSP, +16 HIP, +12 Coh)', stance: 'Social Legacy', cp: 5, ssp: 18, hip: 16, coh: 12 }
+            ]
+          }
+        ],
+        insight: {
+          question: 'How did forming the De Beers monopoly in 1888 benefit mine owners in Kimberley?',
+          options: [
+            'By eliminating rival companies, pooling capital for deep mining, and restricting diamond supply so world prices stayed high.',
+            'By giving away free diamonds to every resident of Cape Town.',
+            'By closing all railways between Kimberley and the coast.'
+          ],
+          correct: 0,
+          explanation: 'A monopoly allowed De Beers to fund expensive deep-level machinery and control global diamond supply and prices.'
+        }
+      }
+    ];
+
+    // =========================================================================
+    // 2. GAME STATE, LAN MULTI-LEARNER ROSTER & RANDOM HISTORICAL EVENTS
+    // =========================================================================
+    const HISTORICAL_RANDOM_EVENTS = [
+      { id: 'ev_harvest', category: 'CLIMATE', act: 1, title: '1816 "Year Without a Summer" Harvest Failure', desc: 'Volcanic ash cools European skies; bread prices surge and rural families flood industrial towns (-10 CP, -8% SSP).', cp: -10, ssp: -8, hip: 5, coh: 0 },
+      { id: 'ev_peterloo', category: 'POLITICAL', act: 1, title: '1819 Peterloo Protest & Parliamentary Inquiry', desc: 'Demands for working-class representation shake Manchester; reform debates boost historical awareness (-5 CP, -5% SSP, +10 HIP).', cp: -5, ssp: -5, hip: 10, coh: 4 },
+      { id: 'ev_rocket', category: 'DISCOVERY', act: 1, title: '1829 Stephenson’s "Rocket" Steam Locomotive', desc: 'Liverpool–Manchester railway trials prove high-speed steam freight (+20 CP, +5 HIP).', cp: 20, ssp: 0, hip: 5, coh: 0 },
+      { id: 'ev_davy', category: 'DISCOVERY', act: 1, title: '1815 Davy Miner’s Safety Lamp', desc: 'Wire-gauze safety lamps reduce firedamp coal-mine explosions (+5 CP, +8% SSP, +5 HIP).', cp: 5, ssp: 8, hip: 5, coh: 2 },
+      { id: 'ev_drought', category: 'CLIMATE', act: 2, title: '1862 Severe Highveld & Karoo Drought', desc: 'Ox-wagon transport slows and interior crops wither, increasing pressure on migrant wages (-12 CP, -6% SSP, +5 HIP).', cp: -12, ssp: -6, hip: 5, coh: 0 },
+      { id: 'ev_flood', category: 'CLIMATE', act: 2, title: '1874 Vaal River Floods & Pit Collapses', desc: 'Heavy summer rains flood Kimberley’s "Big Hole" roadways, hurting small diggers (-15 CP, -6% SSP, +5 HIP).', cp: -15, ssp: -6, hip: 5, coh: 0 },
+      { id: 'ev_star', category: 'DISCOVERY', act: 2, title: '1869 "Star of South Africa" 83.5-Carat Diamond', desc: 'A Griqua shepherd finds a massive diamond near Hopetown, sparking an international rush (+25 CP, +8 HIP).', cp: 25, ssp: 0, hip: 8, coh: 0 },
+      { id: 'ev_cape_gov', category: 'POLITICAL', act: 2, title: '1872 Cape Responsible Government', desc: 'The Cape Colony gains self-governing parliamentary powers amid fierce debates over frontier & mining policy (+10 CP, +4% SSP, +8 HIP).', cp: 10, ssp: 4, hip: 8, coh: 2 }
+    ];
+
+    const state = {
+      round: 1,
+      act: 1,
+      mapViewAct: 1,
+      cp: 120,
+      ssp: 65,
+      hip: 25,
+      cohesion: 50,
+      actionsLeft: 2,
+      selectedHexId: 'manchester',
+      migratingFromHexId: null,
+      activeCharIndex: 0,
+      dialogueChoicesMade: {},
+      unlockedAdvisor: null,
+      gazetteReadRounds: {},
+      gateThreshold: 500,
+      gatePenaltyActive: false,
+      lan: {
+        connected: true,
+        name: 'Thabo M.',
+        pin: '1860',
+        hostIp: '192.168.1.10:8080',
+        role: 'learner'
+      },
+      peers: [
+        { id: 'peer_1', name: 'Lerato & Sipho', cp: 135, ssp: 70, hip: 30, cohesion: 55, focus: 'Manchester', status: 'Online' },
+        { id: 'peer_2', name: 'Amina & Chloe', cp: 115, ssp: 78, hip: 35, cohesion: 64, focus: 'Birmingham', status: 'Online' },
+        { id: 'peer_3', name: 'Pieter & Liam', cp: 155, ssp: 52, hip: 20, cohesion: 42, focus: 'Liverpool', status: 'Online' },
+        { id: 'peer_4', name: 'Zanele K.', cp: 125, ssp: 68, hip: 28, cohesion: 58, focus: 'Leeds', status: 'Online' }
+      ],
+      britainHexes: JSON.parse(JSON.stringify(BRITAIN_HEXES)),
+      saHexes: JSON.parse(JSON.stringify(SA_HEXES))
+    };
+
+    // =========================================================================
+    // 3. HEX CARTOGRAPHY ENGINE
+    // =========================================================================
+    const HEX_R = 44;
+    const HEX_W = Math.sqrt(3) * HEX_R;
+    const HEX_H = 2 * HEX_R;
+
+    function getHexCenter(col, row) {
+      const x = 95 + col * (HEX_W + 4) + (row % 2 === 1 ? (HEX_W + 4) / 2 : 0);
+      const y = 78 + row * (HEX_H * 0.76);
+      return { x, y };
+    }
+
+    function getHexPoints(cx, cy, r) {
+      const pts = [];
+      for (let i = 0; i < 6; i++) {
+        const angle = (Math.PI / 180) * (60 * i - 30);
+        pts.push(`${(cx + r * Math.cos(angle)).toFixed(1)},${(cy + r * Math.sin(angle)).toFixed(1)}`);
+      }
+      return pts.join(' ');
+    }
+
+    function getActiveHexList() {
+      return state.mapViewAct === 1 ? state.britainHexes : state.saHexes;
+    }
+
+    function renderHexMap() {
+      const hexList = getActiveHexList();
+      const backdropLayer = document.getElementById('map-backdrop-layer');
+      const tilesLayer = document.getElementById('hex-tiles-layer');
+      const arrowsLayer = document.getElementById('migration-arrows-layer');
+      const legendItems = document.getElementById('legend-items');
+
+      document.getElementById('map-title').textContent = state.mapViewAct === 1
+        ? 'INDUSTRIAL BRITAIN — REGIONAL HEX CARTOGRAPHY'
+        : 'SOUTHERN AFRICA FROM 1860 — REGIONAL HEX CARTOGRAPHY';
+
+      backdropLayer.innerHTML = state.mapViewAct === 1
+        ? `<path d="M180,35 L395,40 L455,210 L495,335 L430,435 L165,455 L155,310 L195,180 Z" fill="#1b2d3e" stroke="#334e68" stroke-width="2" stroke-dasharray="6,4" opacity="0.65"/>`
+        : `<path d="M85,360 L145,465 L350,430 L515,305 L540,70 L185,65 L125,215 Z" fill="#1b2d3e" stroke="#334e68" stroke-width="2" stroke-dasharray="6,4" opacity="0.65"/>`;
+
+      legendItems.innerHTML = Object.entries(TERRAIN_META)
+        .filter(([, meta]) => meta.act === state.mapViewAct)
+        .map(([, meta]) => `
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-xs shrink-0" style="background:${meta.color}; border:1px solid ${meta.stroke}"></span>
+            <span class="truncate">${meta.label}</span>
+          </div>
+        `).join('');
+
+      tilesLayer.innerHTML = '';
+      hexList.forEach(hex => {
+        const { x, y } = getHexCenter(hex.col, hex.row);
+        const meta = TERRAIN_META[hex.terrain];
+        const isSelected = hex.id === state.selectedHexId;
+        const isMigrationTarget = state.migratingFromHexId && state.migratingFromHexId !== hex.id;
+
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('class', `hex-tile ${isSelected ? 'hex-selected' : ''} ${isMigrationTarget ? 'hex-target' : ''}`);
+        g.onclick = () => handleHexClick(hex.id);
+
+        const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+        poly.setAttribute('points', getHexPoints(x, y, HEX_R));
+        poly.setAttribute('fill', meta.color);
+        poly.setAttribute('stroke', meta.stroke);
+        poly.setAttribute('stroke-width', '1.8');
+        g.appendChild(poly);
+
+        const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        label.setAttribute('x', x);
+        label.setAttribute('y', y - 6);
+        label.setAttribute('text-anchor', 'middle');
+        label.setAttribute('fill', '#ffffff');
+        label.setAttribute('font-size', '9.5');
+        label.setAttribute('font-weight', '700');
+        label.textContent = hex.name.length > 15 ? hex.name.slice(0, 14) + '…' : hex.name;
+        g.appendChild(label);
+
+        // Population tokens
+        for (let p = 0; p < hex.pop; p++) {
+          const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          dot.setAttribute('cx', x - ((hex.pop - 1) * 5) + p * 10);
+          dot.setAttribute('cy', y + 10);
+          dot.setAttribute('r', '3.5');
+          dot.setAttribute('fill', hex.pop > hex.cap ? '#f87171' : '#fcd34d');
+          dot.setAttribute('stroke', '#111827');
+          dot.setAttribute('stroke-width', '1');
+          g.appendChild(dot);
+        }
+
+        // Building count indicator
+        const bBadge = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        bBadge.setAttribute('x', x);
+        bBadge.setAttribute('y', y + 25);
+        bBadge.setAttribute('text-anchor', 'middle');
+        bBadge.setAttribute('fill', '#a7f3d0');
+        bBadge.setAttribute('font-size', '8.5');
+        bBadge.textContent = `▪ ${hex.buildings.length} Built`;
+        g.appendChild(bBadge);
+
+        tilesLayer.appendChild(g);
+      });
+
+      // Historical Migration Flow Overlay Arrows
+      arrowsLayer.innerHTML = '';
+      const flowPairs = state.mapViewAct === 1
+        ? [['east_anglia', 'london'], ['midlands', 'manchester'], ['liverpool', 'manchester']]
+        : [['durban', 'pietermaritzburg'], ['pedi_tsonga', 'kimberley'], ['cape_town', 'kimberley']];
+
+      flowPairs.forEach(([fromId, toId]) => {
+        const fromHex = hexList.find(h => h.id === fromId);
+        const toHex = hexList.find(h => h.id === toId);
+        if (!fromHex || !toHex) return;
+        const p1 = getHexCenter(fromHex.col, fromHex.row);
+        const p2 = getHexCenter(toHex.col, toHex.row);
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', p1.x);
+        line.setAttribute('y1', p1.y);
+        line.setAttribute('x2', p2.x);
+        line.setAttribute('y2', p2.y);
+        line.setAttribute('stroke', '#38bdf8');
+        line.setAttribute('stroke-width', '1.8');
+        line.setAttribute('opacity', '0.65');
+        line.setAttribute('class', 'migration-arrow');
+        line.setAttribute('marker-end', 'url(#arrowhead)');
+        arrowsLayer.appendChild(line);
+      });
+    }
+
+    function handleHexClick(hexId) {
+      if (state.migratingFromHexId) {
+        if (state.migratingFromHexId === hexId) {
+          cancelMigration();
+          return;
+        }
+        completeMigration(state.migratingFromHexId, hexId);
+        return;
+      }
+      state.selectedHexId = hexId;
+      renderHexMap();
+      renderHexInspector();
+    }
+
+    function renderHexInspector() {
+      const hexList = getActiveHexList();
+      const hex = hexList.find(h => h.id === state.selectedHexId) || hexList[0];
+      if (!hex) return;
+      state.selectedHexId = hex.id;
+
+      const meta = TERRAIN_META[hex.terrain];
+      document.getElementById('insp-terrain-badge').textContent = meta.label;
+      document.getElementById('insp-terrain-badge').style.backgroundColor = meta.color;
+      document.getElementById('insp-coords').textContent = `Hex (${hex.col}, ${hex.row})`;
+      document.getElementById('insp-city-name').textContent = hex.name;
+      document.getElementById('insp-pop-cap').textContent = `${hex.pop} / ${hex.cap} Tokens`;
+      document.getElementById('insp-pop-cap').className = `font-mono-num text-sm font-bold ${hex.pop > hex.cap ? 'text-red-700' : 'text-stone-800'}`;
+      document.getElementById('insp-desc').textContent = hex.desc;
+
+      document.getElementById('insp-buildings').innerHTML = hex.buildings.map(b =>
+        `<span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-300">▪ ${b}</span>`
+      ).join('');
+
+      const options = BUILDINGS[state.mapViewAct].filter(b => b.valid.includes(hex.terrain));
+      document.getElementById('insp-build-options').innerHTML = options.map((b, idx) => `
+        <button onclick="constructBuilding('${hex.id}', ${idx})" class="text-left p-2 rounded-lg border border-[#d6c8b2] bg-white hover:bg-amber-50 hover:border-amber-500 transition shadow-2xs">
+          <div class="flex items-center justify-between gap-1">
+            <span class="font-bold text-xs text-stone-900">${b.name}</span>
+            <span class="font-mono-num text-[11px] font-bold text-amber-800">£${b.costCP}</span>
+          </div>
+          <p class="text-[10px] text-stone-600 mt-0.5 leading-snug">${b.desc}</p>
+        </button>
+      `).join('');
+    }
+
+    function constructBuilding(hexId, optionIdx) {
+      if (state.actionsLeft <= 0) {
+        showToast('No district actions remaining this round. Resolve the turn or consult characters.');
+        return;
+      }
+      const hexList = getActiveHexList();
+      const hex = hexList.find(h => h.id === hexId);
+      const validOptions = BUILDINGS[state.mapViewAct].filter(b => b.valid.includes(hex.terrain));
+      const b = validOptions[optionIdx];
+      if (!b) return;
+
+      if (state.cp < b.costCP) {
+        showToast(`Insufficient Capital (£${b.costCP} CP required).`);
+        return;
+      }
+
+      state.cp = Math.max(0, state.cp - b.costCP + b.deltaCP);
+      state.ssp = clamp(state.ssp + b.deltaSSP, 0, 100);
+      state.cohesion = clamp(state.cohesion + b.deltaCoh, 0, 100);
+      hex.cap += b.capBonus;
+      hex.buildings.push(b.name);
+      state.actionsLeft--;
+
+      logEvent(`Constructed <strong>${b.name}</strong> in <strong>${hex.name}</strong>.`);
+      syncUI();
+    }
+
+    function startMigration() {
+      if (state.actionsLeft <= 0) {
+        showToast('No district actions left this round.');
+        return;
+      }
+      const hex = getActiveHexList().find(h => h.id === state.selectedHexId);
+      if (!hex || hex.pop <= 1) {
+        showToast('Need at least 2 Population Tokens in this hex to migrate a group.');
+        return;
+      }
+      state.migratingFromHexId = hex.id;
+      document.getElementById('migration-banner').classList.remove('hidden');
+      document.getElementById('migration-banner').classList.add('flex');
+      renderHexMap();
+    }
+
+    function cancelMigration() {
+      state.migratingFromHexId = null;
+      document.getElementById('migration-banner').classList.add('hidden');
+      document.getElementById('migration-banner').classList.remove('flex');
+      renderHexMap();
+    }
+
+    function completeMigration(fromId, toId) {
+      const hexList = getActiveHexList();
+      const fromHex = hexList.find(h => h.id === fromId);
+      const toHex = hexList.find(h => h.id === toId);
+      if (!fromHex || !toHex) return;
+
+      fromHex.pop--;
+      toHex.pop++;
+      state.actionsLeft--;
+      state.hip += 5;
+
+      if (toHex.pop > toHex.cap) {
+        state.ssp = clamp(state.ssp - 10, 0, 100);
+        logEvent(`Migrated population from <strong>${fromHex.name}</strong> to <strong>${toHex.name}</strong> — overcrowding strained housing (-10% SSP, +5 HIP).`);
+      } else {
+        state.cp += 10;
+        logEvent(`Migrated population from <strong>${fromHex.name}</strong> to <strong>${toHex.name}</strong> — supplied needed labour (+10 CP, +5 HIP).`);
+      }
+
+      state.selectedHexId = toHex.id;
+      cancelMigration();
+      syncUI();
+    }
+
+    // =========================================================================
+    // 4. CHARACTER DIALOGUES, BIOGRAPHIES & PERIOD NEWSPAPER
+    // =========================================================================
+    function renderCharacters() {
+      const rData = getCurrentRoundData();
+      const chars = rData.characters;
+      if (state.activeCharIndex >= chars.length) state.activeCharIndex = 0;
+
+      document.getElementById('character-tabs').innerHTML = chars.map((c, idx) => {
+        const answered = Boolean(state.dialogueChoicesMade[`${state.round}_${c.id}`]);
+        const isActive = idx === state.activeCharIndex;
+        return `
+          <button onclick="selectCharacterTab(${idx})" class="px-2 py-1.5 rounded-lg border text-left transition flex items-center justify-between gap-1 ${isActive ? 'bg-[#6c471b] text-white border-[#6c471b] font-bold' : 'bg-white text-stone-800 border-stone-300 hover:bg-amber-50'}">
+            <span class="truncate text-[11px]">${c.name.split(' ')[0]}</span>
+            <span class="text-[10px]">${answered ? '✓' : '•'}</span>
+          </button>
+        `;
+      }).join('');
+
+      const activeChar = chars[state.activeCharIndex];
+      document.getElementById('char-avatar-container').innerHTML = getPortraitSVG(activeChar.portrait);
+      document.getElementById('char-name').textContent = activeChar.name;
+      document.getElementById('char-theme-tag').textContent = activeChar.themeTag;
+      document.getElementById('char-role').textContent = activeChar.role;
+      document.getElementById('char-quote').textContent = activeChar.quote;
+
+      const chosenIdx = state.dialogueChoicesMade[`${state.round}_${activeChar.id}`];
+      const trustBadge = document.getElementById('char-trust-badge');
+      if (chosenIdx !== undefined) {
+        trustBadge.textContent = 'Consulted ✓';
+        trustBadge.className = 'text-[10px] font-mono-num px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-400 shrink-0 font-bold';
+      } else {
+        trustBadge.textContent = 'Awaiting';
+        trustBadge.className = 'text-[10px] font-mono-num px-2 py-0.5 rounded bg-stone-200 text-stone-700 border border-stone-300 shrink-0';
+      }
+
+      document.getElementById('char-choices').innerHTML = activeChar.choices.map((ch, idx) => {
+        const isPicked = chosenIdx === idx;
+        return `
+          <button onclick="selectDialogueChoice(${idx})" ${chosenIdx !== undefined ? 'disabled' : ''} class="w-full text-left px-3 py-2 rounded-lg border text-xs transition ${isPicked ? 'bg-emerald-800 text-white border-emerald-900 font-semibold' : chosenIdx !== undefined ? 'bg-stone-100 text-stone-400 border-stone-200 cursor-not-allowed' : 'bg-white hover:bg-amber-50 text-stone-900 border-[#cbbba0] font-medium'}">
+            ${isPicked ? '✓ ' : '▸ '}${ch.text}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCharacterTab(idx) {
+      state.activeCharIndex = idx;
+      renderCharacters();
+    }
+
+    function selectDialogueChoice(choiceIdx) {
+      const rData = getCurrentRoundData();
+      const char = rData.characters[state.activeCharIndex];
+      const key = `${state.round}_${char.id}`;
+      if (state.dialogueChoicesMade[key] !== undefined) return;
+
+      const choice = char.choices[choiceIdx];
+      state.dialogueChoicesMade[key] = choiceIdx;
+
+      let sspBonus = (state.unlockedAdvisor === 'Robert Owen' && choice.ssp > 0) ? 5 : 0;
+      state.cp = Math.max(0, state.cp + choice.cp);
+      state.ssp = clamp(state.ssp + choice.ssp + sspBonus, 0, 100);
+      state.hip += choice.hip;
+      state.cohesion = clamp(state.cohesion + (choice.coh || 0), 0, 100);
+
+      if (choice.advisor) {
+        state.unlockedAdvisor = choice.advisor;
+        showToast(`Advisor Unlocked: ${choice.advisor}!`);
+      }
+
+      logEvent(`Consulted <strong>${char.name}</strong> (${choice.stance}): ${choice.cp >= 0 ? '+' : ''}${choice.cp} CP, ${choice.ssp >= 0 ? '+' : ''}${choice.ssp}% SSP, +${choice.hip} HIP.`);
+      syncUI();
+    }
+
+    function openCharacterBio() {
+      const char = getCurrentRoundData().characters[state.activeCharIndex];
+      document.getElementById('bio-portrait-large').innerHTML = getPortraitSVG(char.portrait);
+      document.getElementById('bio-era-tag').textContent = char.bioEra;
+      document.getElementById('bio-name').textContent = char.name;
+      document.getElementById('bio-role').textContent = char.role;
+      document.getElementById('bio-faith-culture').textContent = `Cultural & Social Context: ${char.bioCulture}`;
+      document.getElementById('bio-story').textContent = char.bioStory;
+      document.getElementById('bio-significance').textContent = char.bioSignificance;
+      document.getElementById('bio-modal-overlay').classList.remove('hidden');
+      document.getElementById('bio-modal-overlay').classList.add('flex');
+    }
+
+    function closeBioModal() {
+      document.getElementById('bio-modal-overlay').classList.add('hidden');
+      document.getElementById('bio-modal-overlay').classList.remove('flex');
+    }
+
+    function openNewspaper() {
+      const rData = getCurrentRoundData();
+      const news = rData.newspaper;
+      document.getElementById('news-masthead').textContent = news.masthead;
+      document.getElementById('news-vol').textContent = news.vol;
+      document.getElementById('news-date').textContent = news.date;
+      document.getElementById('news-motto').textContent = news.motto;
+      document.getElementById('news-lead-headline').textContent = news.leadHeadline;
+      document.getElementById('news-lead-sub').textContent = news.leadSub;
+      document.getElementById('news-notice').textContent = news.notice;
+
+      document.getElementById('news-articles-grid').innerHTML = news.articles.map(art => `
+        <article class="newspaper-article">
+          <h4 class="font-display font-bold uppercase text-sm text-[#1d160e] border-b border-[#5c4326]/40 pb-0.5 mb-1">${art.title}</h4>
+          <p>${art.body}</p>
+        </article>
+      `).join('');
+
+      if (!state.gazetteReadRounds[state.round]) {
+        state.gazetteReadRounds[state.round] = true;
+        state.hip += 5;
+        document.getElementById('news-unread-dot').classList.add('hidden');
+        logEvent(`Read <strong>${news.masthead}</strong> (+5 HIP).`);
+        syncUI();
+      }
+
+      document.getElementById('newspaper-modal-overlay').classList.remove('hidden');
+      document.getElementById('newspaper-modal-overlay').classList.add('flex');
+    }
+
+    function closeNewspaper() {
+      document.getElementById('newspaper-modal-overlay').classList.add('hidden');
+      document.getElementById('newspaper-modal-overlay').classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 5. TURN RESOLUTION, CAPS INSIGHT CHECKS & ACT I -> ACT II GATE
+    // =========================================================================
+    function initiateEndTurn() {
+      const rData = getCurrentRoundData();
+      const ins = rData.insight;
+      document.getElementById('modal-title').textContent = 'CAPS Historian’s Insight Check';
+      document.getElementById('modal-badge').textContent = `Round ${state.round} of 10`;
+
+      document.getElementById('modal-body').innerHTML = `
+        <p class="font-semibold text-stone-900">${ins.question}</p>
+        <div class="space-y-2">
+          ${ins.options.map((opt, idx) => `
+            <label class="flex items-start gap-2.5 p-3 rounded-xl border border-stone-300 bg-white hover:bg-amber-50 cursor-pointer">
+              <input type="radio" name="insightOpt" value="${idx}" class="mt-1 accent-amber-700" ${idx === 0 ? 'checked' : ''} />
+              <span class="text-xs sm:text-sm text-stone-800">${opt}</span>
+            </label>
+          `).join('')}
+        </div>
+      `;
+
+      document.getElementById('modal-footer').innerHTML = `
+        <button onclick="submitInsightAndAdvance()" class="px-5 py-2 rounded-lg bg-[#6c471b] hover:bg-[#855822] text-white text-xs sm:text-sm font-bold shadow">
+          Submit Answer &amp; Advance Round &rarr;
+        </button>
+      `;
+
+      document.getElementById('modal-overlay').classList.remove('hidden');
+      document.getElementById('modal-overlay').classList.add('flex');
+    }
+
+    function submitInsightAndAdvance() {
+      const rData = getCurrentRoundData();
+      const ins = rData.insight;
+      const selected = document.querySelector('input[name="insightOpt"]:checked');
+      const pickedIdx = selected ? parseInt(selected.value, 10) : 0;
+      const isCorrect = pickedIdx === ins.correct;
+
+      if (isCorrect) {
+        state.hip += 20;
+        logEvent(`CAPS Insight Check passed (+20 HIP): ${ins.explanation}`);
+      } else {
+        state.hip += 5;
+        logEvent(`CAPS Insight Review (+5 HIP): ${ins.explanation}`);
+      }
+
+      // Advance peers on LAN
+      simulateLanPeersTurn(true);
+
+      // Check Round 5 Gate
+      if (state.round === 5) {
+        const total = calculateTotalScore();
+        const passed = total >= state.gateThreshold && state.ssp >= 20;
+        state.round = 6;
+        state.act = 2;
+        state.mapViewAct = 2;
+        state.selectedHexId = 'kimberley';
+        state.actionsLeft = 2;
+        state.activeCharIndex = 0;
+
+        if (passed) {
+          state.cp += 50;
+          showGateModal(true, total);
+        } else {
+          state.gatePenaltyActive = true;
+          state.ssp = clamp(state.ssp + 20, 0, 100);
+          showGateModal(false, total);
+        }
+        syncUI();
+        return;
+      }
+
+      // Check Round 10 Final Debrief
+      if (state.round >= 10) {
+        closeModal();
+        openScoreboard();
+        showToast('Simulation Complete! Review final Social Legacy standings.');
+        syncUI();
+        return;
+      }
+
+      // Standard Round Advance
+      state.round++;
+      state.actionsLeft = 2;
+      state.activeCharIndex = 0;
+      document.getElementById('news-unread-dot').classList.remove('hidden');
+      closeModal();
+      syncUI();
+      showToast(`Advanced to Round ${state.round}: ${getCurrentRoundData().headline}`);
+    }
+
+    function showGateModal(passed, total) {
+      document.getElementById('modal-title').textContent = 'Act I → Act II Progression Gate (1860)';
+      document.getElementById('modal-badge').textContent = passed ? 'GATE PASSED' : 'DOMESTIC UNREST PENALTY';
+      document.getElementById('modal-body').innerHTML = passed
+        ? `<div class="p-4 rounded-xl bg-emerald-50 border border-emerald-400 text-emerald-950 space-y-2">
+            <h4 class="font-bold text-base">Industrial Expansion Unlocked (+50 CP Bonus)!</h4>
+            <p class="text-xs sm:text-sm">With <strong>${total} Total Points</strong> and <strong>${state.ssp}% Social Stability</strong>, Britain’s industrial capital and trade networks now shift to <strong>Southern Africa in 1860</strong>.</p>
+          </div>`
+        : `<div class="p-4 rounded-xl bg-amber-50 border border-amber-400 text-amber-950 space-y-2">
+            <h4 class="font-bold text-base">Domestic Unrest Delayed Full Expansion</h4>
+            <p class="text-xs sm:text-sm">Your score (<strong>${total} Pts</strong>, <strong>${state.ssp}% SSP</strong>) fell below the Gate threshold (${state.gateThreshold} Pts &amp; 20% SSP). You enter Southern Africa in 1860 without the +50 CP investment bonus.</p>
+          </div>`;
+
+      document.getElementById('modal-footer').innerHTML = `
+        <button onclick="closeModal()" class="px-5 py-2 rounded-lg bg-[#1c2329] text-amber-200 text-xs sm:text-sm font-bold">
+          Enter Southern Africa (1860) &rarr;
+        </button>
+      `;
+    }
+
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.add('hidden');
+      document.getElementById('modal-overlay').classList.remove('flex');
+    }
+
+    function toggleMapPreview() {
+      state.mapViewAct = state.mapViewAct === 1 ? 2 : 1;
+      state.selectedHexId = state.mapViewAct === 1 ? 'manchester' : 'kimberley';
+      renderHexMap();
+      renderHexInspector();
+      showToast(`Previewing Act ${state.mapViewAct === 1 ? 'I (Britain)' : 'II (Southern Africa)'} Map`);
+    }
+
+    // =========================================================================
+    // 6. MULTI-LEARNER COMPETITIVE SCOREBOARD & LAN SYNC
+    // =========================================================================
+    function getAllLanPlayers() {
+      const currentHex = getActiveHexList().find(h => h.id === state.selectedHexId);
+      const me = {
+        id: 'self',
+        name: state.lan.name || 'You',
+        cp: state.cp,
+        ssp: state.ssp,
+        hip: state.hip,
+        cohesion: state.cohesion,
+        focus: currentHex ? currentHex.name : 'Britain',
+        status: state.lan.connected ? 'Online (You)' : 'Offline',
+        isSelf: true
+      };
+      const all = [me, ...state.peers].map(p => ({
+        ...p,
+        total: p.cp + (3 * p.ssp) + (2 * p.hip) + p.cohesion
+      }));
+      return all.sort((a, b) => b.total - a.total);
+    }
+
+    function renderMiniLeaderboard() {
+      const players = getAllLanPlayers().slice(0, 4);
+      document.getElementById('mini-leaderboard-list').innerHTML = players.map((p, idx) => `
+        <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg border ${p.isSelf ? 'bg-purple-50 border-purple-400 font-bold' : 'bg-white border-stone-200'}">
+          <div class="flex items-center gap-2 truncate">
+            <span class="font-mono-num text-[11px] w-4 text-stone-500">#${idx + 1}</span>
+            <span class="truncate text-stone-900">${p.name}</span>
+          </div>
+          <div class="flex items-center gap-2 font-mono-num text-[11px] shrink-0">
+            <span class="text-amber-800">£${p.cp}</span>
+            <span class="text-emerald-800">${p.ssp}%</span>
+            <span class="px-1.5 py-0.5 rounded bg-purple-900 text-white font-bold">${p.total}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openScoreboard() {
+      const players = getAllLanPlayers();
+      document.getElementById('sb-room-meta').textContent = `Room PIN: ${state.lan.pin} • Host: ${state.lan.hostIp} • Round ${state.round} / 10`;
+
+      const topCP = [...players].sort((a, b) => b.cp - a.cp)[0];
+      const topSSP = [...players].sort((a, b) => b.ssp - a.ssp)[0];
+      const topHIP = [...players].sort((a, b) => b.hip - a.hip)[0];
+      const topCoh = [...players].sort((a, b) => b.cohesion - a.cohesion)[0];
+
+      const cards = [
+        { title: 'Industrial & Mining Titan', leader: topCP.name, val: `£${topCP.cp} CP`, bg: 'bg-amber-50 border-amber-400 text-amber-950' },
+        { title: "People's Reformer", leader: topSSP.name, val: `${topSSP.ssp}% SSP`, bg: 'bg-emerald-50 border-emerald-400 text-emerald-950' },
+        { title: 'Master Historian', leader: topHIP.name, val: `${topHIP.hip} HIP`, bg: 'bg-sky-50 border-sky-400 text-sky-950' },
+        { title: 'Community Builder', leader: topCoh.name, val: `${topCoh.cohesion} Coh`, bg: 'bg-purple-50 border-purple-400 text-purple-950' }
+      ];
+
+      document.getElementById('sb-category-leaders').innerHTML = cards.map(c => `
+        <div class="p-3 rounded-xl border ${c.bg}">
+          <div class="text-[10px] font-bold uppercase tracking-wider opacity-75">${c.title}</div>
+          <div class="font-bold text-sm truncate mt-0.5">${c.leader}</div>
+          <div class="font-mono-num text-xs font-extrabold mt-0.5">${c.val}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('sb-table-body').innerHTML = players.map((p, idx) => `
+        <tr class="${p.isSelf ? 'bg-purple-50/90 font-bold' : 'hover:bg-stone-50'}">
+          <td class="py-2.5 px-3 font-mono-num">#${idx + 1}</td>
+          <td class="py-2.5 px-3">${p.name}</td>
+          <td class="py-2.5 px-3 text-xs text-stone-600">${p.status}</td>
+          <td class="py-2.5 px-3 text-right font-mono-num text-amber-800">£${p.cp}</td>
+          <td class="py-2.5 px-3 text-right font-mono-num text-emerald-800">${p.ssp}%</td>
+          <td class="py-2.5 px-3 text-right font-mono-num text-sky-800">${p.hip}</td>
+          <td class="py-2.5 px-3 text-right font-mono-num text-stone-700">${p.cohesion}</td>
+          <td class="py-2.5 px-3 text-right font-mono-num font-extrabold text-purple-900">${p.total}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('scoreboard-modal-overlay').classList.remove('hidden');
+      document.getElementById('scoreboard-modal-overlay').classList.add('flex');
+    }
+
+    function closeScoreboard() {
+      document.getElementById('scoreboard-modal-overlay').classList.add('hidden');
+      document.getElementById('scoreboard-modal-overlay').classList.remove('flex');
+    }
+
+    function simulateLanPeersTurn(silent = false) {
+      const saCities = ['Kimberley', 'Durban / Port Natal', 'Griqualand West', 'Cape Town'];
+      const ukCities = ['Manchester', 'Birmingham', 'Liverpool', 'London'];
+      state.peers.forEach((peer, idx) => {
+        peer.cp += 12 + (idx * 4);
+        peer.ssp = clamp(peer.ssp + (idx % 2 === 0 ? 2 : -3), 15, 100);
+        peer.hip += 10 + (idx % 3) * 3;
+        peer.cohesion = clamp(peer.cohesion + 3, 10, 100);
+        peer.focus = state.round >= 6 ? saCities[idx % saCities.length] : ukCities[idx % ukCities.length];
+      });
+      renderMiniLeaderboard();
+      if (!document.getElementById('scoreboard-modal-overlay').classList.contains('hidden')) {
+        openScoreboard();
+      }
+      if (!silent) showToast('LAN peer standings synchronized.');
+    }
+
+    // =========================================================================
+    // 7. LAN NETWORK SETTINGS, LOGIN / LOGOUT & TEACHER ADMIN DASHBOARD
+    // =========================================================================
+    function openLanAuthModal() {
+      document.getElementById('lan-input-name').value = state.lan.name;
+      document.getElementById('lan-input-pin').value = state.lan.pin;
+      document.getElementById('lan-input-ip').value = state.lan.hostIp;
+      document.getElementById('lan-input-role').value = state.lan.role;
+      toggleAdminPassField();
+      updateLanSessionSummary();
+      document.getElementById('lan-modal-overlay').classList.remove('hidden');
+      document.getElementById('lan-modal-overlay').classList.add('flex');
+    }
+
+    function closeLanAuthModal() {
+      document.getElementById('lan-modal-overlay').classList.add('hidden');
+      document.getElementById('lan-modal-overlay').classList.remove('flex');
+    }
+
+    function toggleAdminPassField() {
+      const role = document.getElementById('lan-input-role').value;
+      const wrap = document.getElementById('lan-admin-pass-wrap');
+      if (role === 'admin') wrap.classList.remove('hidden');
+      else wrap.classList.add('hidden');
+    }
+
+    function updateLanSessionSummary() {
+      const roleLabel = state.lan.role === 'admin' ? 'Teacher Admin' : 'Learner';
+      document.getElementById('lan-pill-text').textContent = state.lan.connected
+        ? `LAN PIN: ${state.lan.pin} • ${roleLabel}`
+        : 'LAN Offline';
+      document.getElementById('lan-session-summary').textContent = state.lan.connected
+        ? `${state.lan.name} (${roleLabel}) • Room PIN: ${state.lan.pin}`
+        : 'Logged Out (Local Offline Mode)';
+      document.getElementById('lan-host-summary').textContent = `Host: ${state.lan.hostIp} • WebSocket/Broadcast Sync`;
+    }
+
+    function loginLanSession() {
+      const name = document.getElementById('lan-input-name').value.trim() || 'Learner Team';
+      const pin = document.getElementById('lan-input-pin').value.trim() || '1860';
+      const hostIp = document.getElementById('lan-input-ip').value.trim() || '192.168.1.10:8080';
+      const role = document.getElementById('lan-input-role').value;
+      const pass = document.getElementById('lan-input-pass').value;
+
+      if (role === 'admin' && pass !== 'CAPS8') {
+        showToast('Invalid Teacher Admin Passcode (use CAPS8).');
+        return;
+      }
+
+      state.lan = { connected: true, name, pin, hostIp, role };
+      updateLanSessionSummary();
+      renderMiniLeaderboard();
+      closeLanAuthModal();
+      showToast(`Connected to LAN Room ${pin} as ${name} (${role === 'admin' ? 'Teacher Admin' : 'Learner'}).`);
+    }
+
+    function logoutLanSession() {
+      state.lan.connected = false;
+      updateLanSessionSummary();
+      showToast('Logged out of LAN classroom room.');
+    }
+
+    function openAdminDashboard() {
+      renderAdminSummary();
+      populateAdminRoundSelector();
+      renderAdminEventsCatalog();
+      document.getElementById('admin-modal-overlay').classList.remove('hidden');
+      document.getElementById('admin-modal-overlay').classList.add('flex');
+    }
+
+    function closeAdminDashboard() {
+      document.getElementById('admin-modal-overlay').classList.add('hidden');
+      document.getElementById('admin-modal-overlay').classList.remove('flex');
+    }
+
+    function switchAdminTab(tab) {
+      ['summary', 'scenarios', 'events'].forEach(t => {
+        document.getElementById(`admin-pane-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`admin-tab-btn-${t}`);
+        btn.className = t === tab
+          ? 'px-3.5 py-2 rounded-t-lg text-xs font-bold bg-[#fbf8f1] text-[#6c471b] border-t-2 border-x border-[#9a6b2f]'
+          : 'px-3.5 py-2 rounded-t-lg text-xs font-bold bg-[#dfd3be] text-stone-700 hover:bg-[#efe6d6]';
+      });
+    }
+
+    function renderAdminSummary() {
+      const players = getAllLanPlayers();
+      const avgSSP = Math.round(players.reduce((s, p) => s + p.ssp, 0) / players.length);
+      const avgTotal = Math.round(players.reduce((s, p) => s + p.total, 0) / players.length);
+      const strikeRisk = players.filter(p => p.ssp < 25).length;
+      const gateReady = players.filter(p => p.total >= state.gateThreshold && p.ssp >= 20).length;
+
+      document.getElementById('admin-gate-input').value = state.gateThreshold;
+      document.getElementById('admin-kpi-grid').innerHTML = `
+        <div class="bg-white p-3 rounded-xl border border-stone-300">
+          <div class="text-[10px] font-bold uppercase text-stone-500">Active LAN Teams</div>
+          <div class="font-mono-num text-xl font-extrabold text-stone-900 mt-0.5">${players.length}</div>
+        </div>
+        <div class="bg-white p-3 rounded-xl border border-stone-300">
+          <div class="text-[10px] font-bold uppercase text-stone-500">Class Avg Stability</div>
+          <div class="font-mono-num text-xl font-extrabold text-emerald-700 mt-0.5">${avgSSP}%</div>
+        </div>
+        <div class="bg-white p-3 rounded-xl border border-stone-300">
+          <div class="text-[10px] font-bold uppercase text-stone-500">Strike Risk (&lt;25% SSP)</div>
+          <div class="font-mono-num text-xl font-extrabold ${strikeRisk > 0 ? 'text-red-700' : 'text-stone-800'} mt-0.5">${strikeRisk}</div>
+        </div>
+        <div class="bg-white p-3 rounded-xl border border-stone-300">
+          <div class="text-[10px] font-bold uppercase text-stone-500">Act II Gate Ready</div>
+          <div class="font-mono-num text-xl font-extrabold text-purple-800 mt-0.5">${gateReady} / ${players.length} (Avg ${avgTotal})</div>
+        </div>
+      `;
+
+      document.getElementById('admin-learner-table').innerHTML = players.map(p => {
+        const ready = p.total >= state.gateThreshold && p.ssp >= 20;
+        return `
+          <tr>
+            <td class="py-2 px-3 font-bold text-stone-900">${p.name}</td>
+            <td class="py-2 px-3 text-stone-600">${p.focus}</td>
+            <td class="py-2 px-3 text-right font-mono-num">£${p.cp}</td>
+            <td class="py-2 px-3 text-right font-mono-num">${p.ssp}%</td>
+            <td class="py-2 px-3 text-right font-mono-num">${p.hip}</td>
+            <td class="py-2 px-3 text-right font-mono-num font-bold">${p.total}</td>
+            <td class="py-2 px-3">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold ${ready ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-900'}">
+                ${ready ? '✓ Qualified' : 'Needs Points / SSP'}
+              </span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function updateGateThreshold(val) {
+      state.gateThreshold = Math.max(100, parseInt(val, 10) || 500);
+      syncUI();
+      renderAdminSummary();
+      showToast(`Act II Gate threshold updated to ${state.gateThreshold} points.`);
+    }
+
+    function adminAdvanceAllToNextRound() {
+      closeAdminDashboard();
+      initiateEndTurn();
+    }
+
+    function populateAdminRoundSelector() {
+      const sel = document.getElementById('admin-round-selector');
+      sel.innerHTML = ROUNDS_DATA.map(r => `<option value="${r.round}" ${r.round === state.round ? 'selected' : ''}>${r.headline}</option>`).join('');
+      renderAdminScenarioEditor();
+    }
+
+    function renderAdminScenarioEditor() {
+      const rNum = parseInt(document.getElementById('admin-round-selector').value, 10) || state.round;
+      const rData = ROUNDS_DATA[rNum - 1];
+      document.getElementById('edit-round-era').value = rData.era;
+      document.getElementById('edit-round-headline').value = rData.headline;
+
+      document.getElementById('edit-characters-container').innerHTML = rData.characters.map((c, cIdx) => `
+        <div class="p-3 rounded-lg bg-[#f5efe4] border border-[#d6c8b2] space-y-2">
+          <div class="font-bold text-xs text-[#6c471b]">${c.name} — ${c.role}</div>
+          <input id="edit-quote-${cIdx}" type="text" value="${c.quote.replace(/"/g, '&quot;')}" class="w-full px-2.5 py-1 rounded border border-stone-300 bg-white text-xs" />
+          <div class="space-y-1.5">
+            ${c.choices.map((ch, chIdx) => `
+              <div class="grid grid-cols-12 gap-1.5 items-center text-[11px]">
+                <input id="edit-ch-text-${cIdx}-${chIdx}" type="text" value="${ch.text.replace(/"/g, '&quot;')}" class="col-span-6 px-2 py-1 rounded border border-stone-300 bg-white" />
+                <label class="col-span-2 flex items-center gap-1">CP:<input id="edit-ch-cp-${cIdx}-${chIdx}" type="number" value="${ch.cp}" class="w-full px-1 py-0.5 border rounded bg-white font-mono-num" /></label>
+                <label class="col-span-2 flex items-center gap-1">SSP:<input id="edit-ch-ssp-${cIdx}-${chIdx}" type="number" value="${ch.ssp}" class="w-full px-1 py-0.5 border rounded bg-white font-mono-num" /></label>
+                <label class="col-span-2 flex items-center gap-1">HIP:<input id="edit-ch-hip-${cIdx}-${chIdx}" type="number" value="${ch.hip}" class="w-full px-1 py-0.5 border rounded bg-white font-mono-num" /></label>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function saveAdminScenarioEdits() {
+      const rNum = parseInt(document.getElementById('admin-round-selector').value, 10) || state.round;
+      const rData = ROUNDS_DATA[rNum - 1];
+      rData.era = document.getElementById('edit-round-era').value;
+      rData.headline = document.getElementById('edit-round-headline').value;
+
+      rData.characters.forEach((c, cIdx) => {
+        c.quote = document.getElementById(`edit-quote-${cIdx}`).value;
+        c.choices.forEach((ch, chIdx) => {
+          ch.text = document.getElementById(`edit-ch-text-${cIdx}-${chIdx}`).value;
+          ch.cp = parseInt(document.getElementById(`edit-ch-cp-${cIdx}-${chIdx}`).value, 10) || 0;
+          ch.ssp = parseInt(document.getElementById(`edit-ch-ssp-${cIdx}-${chIdx}`).value, 10) || 0;
+          ch.hip = parseInt(document.getElementById(`edit-ch-hip-${cIdx}-${chIdx}`).value, 10) || 0;
+        });
+      });
+
+      syncUI();
+      showToast(`Scenario tree updated for Round ${rNum}.`);
+    }
+
+    function renderAdminEventsCatalog() {
+      document.getElementById('admin-events-catalog').innerHTML = HISTORICAL_RANDOM_EVENTS.map(ev => `
+        <div class="p-3.5 rounded-xl bg-white border border-stone-300 flex flex-col justify-between gap-2">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase ${ev.category === 'CLIMATE' ? 'bg-amber-200 text-amber-950' : ev.category === 'POLITICAL' ? 'bg-red-200 text-red-950' : 'bg-sky-200 text-sky-950'}">${ev.category} • ACT ${ev.act}</span>
+              <span class="font-mono-num text-[11px] text-stone-600">${ev.cp >= 0 ? '+' : ''}${ev.cp} CP / ${ev.ssp >= 0 ? '+' : ''}${ev.ssp}% SSP</span>
+            </div>
+            <h5 class="font-bold text-xs text-stone-900">${ev.title}</h5>
+            <p class="text-[11px] text-stone-600 mt-1">${ev.desc}</p>
+          </div>
+          <button onclick="broadcastHistoricalEvent('${ev.id}')" class="self-start px-3 py-1.5 rounded-lg bg-[#1c2329] hover:bg-amber-900 text-amber-200 text-[11px] font-bold">
+            Broadcast Event to LAN &rarr;
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function broadcastHistoricalEvent(eventId) {
+      const ev = HISTORICAL_RANDOM_EVENTS.find(e => e.id === eventId);
+      if (!ev) return;
+
+      state.cp = Math.max(0, state.cp + ev.cp);
+      state.ssp = clamp(state.ssp + ev.ssp, 0, 100);
+      state.hip += ev.hip;
+      state.cohesion = clamp(state.cohesion + ev.coh, 0, 100);
+
+      document.getElementById('revent-badge').textContent = `${ev.category} EVENT`;
+      document.getElementById('revent-title').textContent = `${ev.title}:`;
+      document.getElementById('revent-desc').textContent = ev.desc;
+      document.getElementById('random-event-banner').classList.remove('hidden');
+
+      logEvent(`<strong>[${ev.category}] ${ev.title}:</strong> ${ev.desc}`);
+      closeAdminDashboard();
+      syncUI();
+      showToast(`Broadcasted: ${ev.title}`);
+    }
+
+    function triggerRandomActEvent() {
+      const pool = HISTORICAL_RANDOM_EVENTS.filter(e => e.act === state.act);
+      const picked = pool[Math.floor(Math.random() * pool.length)];
+      if (picked) broadcastHistoricalEvent(picked.id);
+    }
+
+    function dismissRandomEventBanner() {
+      document.getElementById('random-event-banner').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 8. UI HELPERS & INITIALIZATION
+    // =========================================================================
+    function getCurrentRoundData() {
+      return ROUNDS_DATA[state.round - 1];
+    }
+
+    function calculateTotalScore() {
+      return state.cp + (3 * state.ssp) + (2 * state.hip) + state.cohesion;
+    }
+
+    function clamp(val, min, max) {
+      return Math.max(min, Math.min(max, val));
+    }
+
+    function logEvent(htmlMsg) {
+      const log = document.getElementById('event-log');
+      const div = document.createElement('div');
+      div.innerHTML = `• ${htmlMsg}`;
+      log.prepend(div);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 3800);
+    }
+
+    function syncUI() {
+      const rData = getCurrentRoundData();
+      document.getElementById('stat-cp').textContent = state.cp;
+      document.getElementById('stat-ssp').textContent = `${state.ssp}%`;
+      document.getElementById('stat-hip').textContent = state.hip;
+      document.getElementById('stat-cohesion').textContent = state.cohesion;
+      document.getElementById('stat-total').textContent = calculateTotalScore();
+      document.getElementById('stat-round').textContent = `${state.round} / 10`;
+
+      document.getElementById('act-subtitle').textContent = state.act === 1
+        ? 'Act I: Industrial Revolution in Britain (1760–1850s)'
+        : 'Act II: Southern Africa from 1860 & Diamond Mining';
+      document.getElementById('round-era-badge').textContent = rData.era;
+      document.getElementById('round-headline').textContent = rData.headline;
+      document.getElementById('actions-remaining').textContent = state.actionsLeft;
+      document.getElementById('gate-indicator').textContent = state.round <= 5
+        ? `Act II Gate (R5): Need ${state.gateThreshold} Pts & ≥20% SSP`
+        : 'Act II Active: Compete for Social Legacy';
+      document.getElementById('advisor-badge').textContent = `Active Advisor: ${state.unlockedAdvisor || 'None'}`;
+
+      updateLanSessionSummary();
+      renderHexMap();
+      renderHexInspector();
+      renderCharacters();
+      renderMiniLeaderboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      syncUI();
+    });
+  </script>
+</body>
+</html>
