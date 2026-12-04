@@ -1,0 +1,20 @@
+[
+  {
+    "id": "rail",
+    "name": "Railway & Canal Logistics",
+    "cost": 20,
+    "desc": "Transport and trade options earn a bonus +10 CP when resolved."
+  },
+  {
+    "id": "health",
+    "name": "Public Health & Labour Unrest",
+    "cost": 20,
+    "desc": "Warns you before an option that risks cholera, a mine disaster or a strike."
+  },
+  {
+    "id": "routes",
+    "name": "Griqualand & Migrant Route Intelligence",
+    "cost": 25,
+    "desc": "Reveals the true claim value before each auction."
+  }
+]

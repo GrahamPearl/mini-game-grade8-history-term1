@@ -1,0 +1,129 @@
+{
+  "round": 6,
+  "act": 2,
+  "era": "1860",
+  "title": "Southern Africa by 1860: Political Landscape & Natal Sugar",
+  "mapLayer": "SA_1860_POLITIES_NATAL_SUGAR",
+  "highlight": [
+    "zululand",
+    "durban",
+    "pietermaritzburg",
+    "pretoria",
+    "bloemfontein"
+  ],
+  "context": "In 1860 Southern Africa is a patchwork of British colonies (Cape, Natal), Boer republics, Griqua and Tswana communities and independent kingdoms, notably the Zulu Kingdom. Natal planters want sugar workers, but independent Zulu households keep their own land and cattle and refuse low-paid labour.",
+  "decision": {
+    "prompt": "How will you build your Southern African enterprise?",
+    "timeout": {
+      "cp": 0,
+      "ssp": -5
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": "Expand Natal coastal sugar estates and petition for state-funded labour from British India.",
+        "cp": 45,
+        "ssp": -10,
+        "E": 1
+      },
+      {
+        "id": "B",
+        "text": "Mixed farming and trade in British goods with Zulu and Xhosa homesteads.",
+        "cp": 25,
+        "ssp": 10,
+        "E": 0,
+        "tags": [
+          "transport"
+        ]
+      },
+      {
+        "id": "C",
+        "text": "Impose heavy hut taxes to force homesteaders into wage work.",
+        "cp": 30,
+        "ssp": -20,
+        "E": 1
+      }
+    ]
+  },
+  "characters": [
+    {
+      "id": "induna",
+      "name": "Induna kaMpande",
+      "role": "Zulu royal councillor",
+      "portrait": "headdress",
+      "theme": "Independent kingdom",
+      "era": "c. 1820–1885 • Zulu Kingdom",
+      "culture": "Zulu homestead economy and ancestral land",
+      "bio": "In 1860 Zulu households farmed and herded cattle under the king and had no need for colonial cash wages.",
+      "significance": "Explains why Natal planters turned to India for labour.",
+      "quote": "Our people have cattle, grazing hills and homesteads under the King. Why toil on cane fields for pennies?",
+      "choices": [
+        {
+          "text": "Respect Zulu sovereignty and trade fairly",
+          "cp": 15,
+          "ssp": 12,
+          "hip": 15,
+          "coh": 8,
+          "stance": "Diplomatic"
+        },
+        {
+          "text": "Impose hut taxes to force wage labour",
+          "cp": 25,
+          "ssp": -15,
+          "hip": 10,
+          "coh": -5,
+          "stance": "Coercive"
+        }
+      ]
+    },
+    {
+      "id": "thompson",
+      "name": "George Thompson",
+      "role": "Natal coastal sugar planter",
+      "portrait": "merchant",
+      "theme": "Colonial economy",
+      "era": "c. 1825–1892 • Natal coast",
+      "culture": "British settler plantation enterprise",
+      "bio": "Settler planters grew sugar for British markets and lobbied for indentured workers from India.",
+      "significance": "Links British consumer demand for sugar to Natal labour policy.",
+      "quote": "British cities buy every ton we crush, yet cane rots without steady labour!",
+      "choices": [
+        {
+          "text": "Invest in coastal sugar mills and harbour links",
+          "cp": 25,
+          "ssp": -5,
+          "hip": 10,
+          "coh": 0,
+          "stance": "Expansion"
+        }
+      ]
+    }
+  ],
+  "gazette": {
+    "masthead": "The Natal Witness & Cape Commercial Advertiser",
+    "date": "Pietermaritzburg & Durban · October 1860",
+    "headline": "Natal sugar estates expand as Empire demands sweetness",
+    "sub": "The Zulu Kingdom remains independent north of the Thukela",
+    "articles": [
+      {
+        "title": "A patchwork of polities",
+        "body": "Southern Africa comprises British colonies, Boer republics, Griqua and Tswana territories and independent kingdoms."
+      },
+      {
+        "title": "Labour shortage on the estates",
+        "body": "Planters complain that Zulu homesteaders, with land and cattle of their own, refuse cane cutting."
+      }
+    ],
+    "notice": "Shipping: the SS Truro is expected from Madras with labourers."
+  },
+  "insight": {
+    "q": "Why did British sugar planters in Natal struggle to recruit local Zulu labourers in 1860?",
+    "options": [
+      "The Zulu Kingdom was independent and families had their own land and cattle, so they did not need low-paid plantation wages.",
+      "No African communities lived near Natal.",
+      "Sugar cane cannot grow near Durban."
+    ],
+    "correct": 0,
+    "explain": "An independent, self-sufficient Zulu Kingdom meant homesteads had no need of plantation wages."
+  }
+}

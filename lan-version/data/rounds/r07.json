@@ -1,0 +1,127 @@
+{
+  "round": 7,
+  "act": 2,
+  "era": "1860–1875",
+  "title": "Indentured Indian Labour (1860) & 'Passenger' Indians (1869)",
+  "mapLayer": "INDIAN_OCEAN_MIGRATION_ARROWS",
+  "highlight": [
+    "durban",
+    "pietermaritzburg",
+    "kimberley"
+  ],
+  "context": "From November 1860, aboard the SS Truro, over 150,000 indentured labourers are brought from British India to Natal on five-year contracts. From 1869 'Passenger' Indians pay their own fares and arrive as traders and artisans.",
+  "decision": {
+    "prompt": "How will you manage Indian labour and trade in Natal?",
+    "timeout": {
+      "cp": 0,
+      "ssp": -5
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": "Enforce strict indenture contracts, low rations and passes; dock wages for illness.",
+        "cp": 50,
+        "ssp": -25,
+        "E": 1
+      },
+      {
+        "id": "B",
+        "text": "Honour indenture terms and let time-expired workers lease market-garden plots.",
+        "cp": 30,
+        "ssp": 10,
+        "E": 0
+      },
+      {
+        "id": "C",
+        "text": "Partner with Passenger Indian merchants to build inland trade networks.",
+        "cp": 35,
+        "ssp": 15,
+        "E": 0,
+        "tags": [
+          "transport"
+        ]
+      }
+    ]
+  },
+  "characters": [
+    {
+      "id": "ramasamy",
+      "name": "Ramasamy Naidoo",
+      "role": "SS Truro indentured worker",
+      "portrait": "turban",
+      "theme": "Indentured labour",
+      "era": "Arrived 1860 • Madras to Natal",
+      "culture": "Tamil and Telugu Hindu heritage and mutual aid",
+      "bio": "One of over 150,000 indentured workers brought to Natal between 1860 and 1911. After harsh contracts many became market gardeners and artisans.",
+      "significance": "Core CAPS topic on indentured Indian labour in Natal.",
+      "quote": "We crossed the kala pani on five-year contracts. Overseers dock our rations, yet our temples and families endure.",
+      "choices": [
+        {
+          "text": "Honour contracts and lease market-garden land",
+          "cp": 15,
+          "ssp": 14,
+          "hip": 15,
+          "coh": 10,
+          "stance": "Fair settlement"
+        },
+        {
+          "text": "Enforce estate passes and wage deductions",
+          "cp": 30,
+          "ssp": -16,
+          "hip": 10,
+          "coh": -4,
+          "stance": "Harsh indenture"
+        }
+      ]
+    },
+    {
+      "id": "amod",
+      "name": "Aboobaker Amod",
+      "role": "'Passenger' Indian merchant",
+      "portrait": "turban",
+      "theme": "Trade & faith",
+      "era": "c. 1845–1887 • Porbandar to Durban",
+      "culture": "Gujarati Muslim merchants and mosque community",
+      "bio": "Amod paid his own passage and built wholesale and retail trade serving settlers, African communities and diggers.",
+      "significance": "Distinguishes free Passenger migrants from contracted labourers.",
+      "quote": "We paid our own fare to open honest trade linking Durban's harbour to the interior.",
+      "choices": [
+        {
+          "text": "Partner on inland trade",
+          "cp": 22,
+          "ssp": 8,
+          "hip": 14,
+          "coh": 8,
+          "stance": "Commercial alliance"
+        }
+      ]
+    }
+  ],
+  "gazette": {
+    "masthead": "The Natal Mercury & Indian Ocean Dispatch",
+    "date": "Port Natal (Durban) · November 1869",
+    "headline": "SS Truro legacy: indentured workers and Passenger merchants shape Natal",
+    "sub": "Temples, mosques and market gardens flourish along the coast",
+    "articles": [
+      {
+        "title": "Five-year contracts",
+        "body": "Since November 1860 workers from Madras and Calcutta have laboured on estates before earning small plots."
+      },
+      {
+        "title": "Passenger Indians arrive",
+        "body": "From 1869 merchants paying their own fares open shops in Durban, Pietermaritzburg and inland towns."
+      }
+    ],
+    "notice": "Community notice: Hindu temple committees and Muslim traders found mutual-aid schools in Durban."
+  },
+  "insight": {
+    "q": "What was the main difference between 'indentured' Indian labourers and 'Passenger' Indians arriving in Natal after 1869?",
+    "options": [
+      "Indentured labourers came under binding five-year plantation contracts, while Passenger Indians paid their own fares and came freely as traders.",
+      "Passenger Indians worked only in Kimberley's mines.",
+      "Indentured workers owned the sugar estates."
+    ],
+    "correct": 0,
+    "explain": "From 1860 indentured workers came under binding contracts; from 1869 Passenger Indians funded their own passage."
+  }
+}

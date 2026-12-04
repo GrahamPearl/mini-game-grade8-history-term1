@@ -1,0 +1,116 @@
+{
+  "round": 4,
+  "act": 1,
+  "era": "c. 1830–1833",
+  "title": "Child Labour & Household Survival",
+  "mapLayer": "UK_TEXTILE_MINING_DISTRESS",
+  "highlight": [
+    "manchester",
+    "leeds",
+    "cardiff"
+  ],
+  "context": "Adult wages are too low to feed an urban family. Mills and mines hire children as young as six as piecers, scavengers and trappers for a fraction of adult pay.",
+  "decision": {
+    "prompt": "What will you do about child labour?",
+    "timeout": {
+      "cp": 0,
+      "ssp": -10
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": "Hire child scavengers and trappers on 14-hour shifts to replace costly adult spinners.",
+        "cp": 50,
+        "ssp": -25,
+        "E": 1
+      },
+      {
+        "id": "B",
+        "text": "Employ youths over 11 with half-day factory schooling.",
+        "cp": 20,
+        "ssp": 5,
+        "E": 0
+      },
+      {
+        "id": "C",
+        "text": "Ban child labour under 13 and raise adult living wages so children can attend school.",
+        "cp": -20,
+        "ssp": 20,
+        "E": 0
+      }
+    ]
+  },
+  "characters": [
+    {
+      "id": "tommy",
+      "name": "Tommy, aged nine",
+      "role": "Cotton mill piecer",
+      "portrait": "child",
+      "theme": "Child labour",
+      "era": "c. 1830 • Manchester mills",
+      "culture": "Working-class family survival",
+      "bio": "Piecers walked miles before dawn and tied broken threads for twelve hours or more. They worked because adult wages could not feed a family.",
+      "significance": "The harsh human cost of early industrialisation on children.",
+      "quote": "My fingers bleed tying broken threads, sir, but without my two shillings Mother cannot buy bread.",
+      "choices": [
+        {
+          "text": "Raise adult wages so children can attend school",
+          "cp": -15,
+          "ssp": 18,
+          "hip": 10,
+          "coh": 10,
+          "stance": "Grateful"
+        }
+      ]
+    },
+    {
+      "id": "ashley",
+      "name": "Lord Ashley (Shaftesbury)",
+      "role": "Evangelical reformer",
+      "portrait": "reformer",
+      "theme": "Faith & reform",
+      "era": "1801–1885 • Parliament",
+      "culture": "Evangelical Christian social conscience",
+      "bio": "Ashley championed the 1833 Factory Act, the 1842 Mines Act and free Ragged Schools for destitute children.",
+      "significance": "Shows how religious conviction drove labour and education reform.",
+      "quote": "No Christian nation may build its wealth on the broken bodies of seven-year-old children.",
+      "choices": [
+        {
+          "text": "Enforce the 1833 Factory Act and Ragged Schools",
+          "cp": 0,
+          "ssp": 12,
+          "hip": 10,
+          "coh": 12,
+          "stance": "Allied"
+        }
+      ]
+    }
+  ],
+  "gazette": {
+    "masthead": "The Voice of the People & Factory Chronicle",
+    "date": "Leeds · March 1832",
+    "headline": "Sadler report shocks Parliament",
+    "sub": "Reformers demand limits on child work in mills and mines",
+    "articles": [
+      {
+        "title": "Children under moving looms",
+        "body": "Children as young as seven crawl beneath spinning mules to sweep cotton fluff and risk mangled limbs."
+      },
+      {
+        "title": "Trappers in the dark",
+        "body": "In Yorkshire and Welsh mines children sit alone for twelve hours opening ventilation doors."
+      }
+    ],
+    "notice": "The 1833 Factory Act proposes banning mill work under nine and requiring schooling."
+  },
+  "insight": {
+    "q": "Why did many impoverished British parents send young children into dangerous mills and coal mines?",
+    "options": [
+      "Adult wages were too low for urban rent and food, so children's wages were essential for survival.",
+      "Schools were free and compulsory for all children from 1760.",
+      "Children were paid more than adult engineers."
+    ],
+    "correct": 0,
+    "explain": "Poverty wages made every family member's earnings necessary."
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "round": 9,
+  "act": 2,
+  "era": "1870s–1880s",
+  "title": "Deep-Level Mining, Migrant Labour & Closed Compounds",
+  "mapLayer": "SOUTHERN_AFRICA_MIGRANT_LABOUR_WEB",
+  "highlight": [
+    "kimberley",
+    "pedi_tsonga",
+    "cape_town",
+    "zululand"
+  ],
+  "context": "Surface yellow ground runs out. Deeper blue ground causes collapses and floods, and small diggers go bankrupt. Owners recruit tens of thousands of African migrant workers (Pedi, Sotho, Tsonga, Xhosa, Zulu) and introduce closed compounds to stop diamond smuggling (IDB) and control labour.",
+  "decision": {
+    "prompt": "How will you run deep-level mining?",
+    "timeout": {
+      "cp": -10,
+      "ssp": -15
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": "Introduce closed compounds, strip searches and strict pass controls; company stores only.",
+        "cp": 65,
+        "ssp": -30,
+        "E": 1,
+        "warn": "Risk: strikes and desertion",
+        "unlock": {
+          "advisor": "barnato",
+          "minCp": 350
+        }
+      },
+      {
+        "id": "B",
+        "text": "Invest in steam pumps and safety timbering with open worker housing.",
+        "cp": 25,
+        "ssp": 15,
+        "E": 0
+      },
+      {
+        "id": "C",
+        "text": "Focus on migrant worker health, fair contracts and wage remittance systems.",
+        "cp": 10,
+        "ssp": 25,
+        "E": 0
+      }
+    ]
+  },
+  "characters": [
+    {
+      "id": "pedi",
+      "name": "Pedi migrant worker",
+      "role": "Contract mine labourer",
+      "portrait": "headdress",
+      "theme": "Migrant labour",
+      "era": "1870s–1880s • Sekhukhuneland to Kimberley",
+      "culture": "Pedi homesteads and migrant solidarity",
+      "bio": "Men walked hundreds of kilometres to Kimberley to earn cash for cattle, ploughs and lobola, enduring rockfalls, disease and pass controls.",
+      "significance": "Origins of the migrant labour and compound system.",
+      "quote": "We walk hundreds of kilometres to earn wages for our homesteads, yet closed compounds lock us behind fences.",
+      "choices": [
+        {
+          "text": "Improve compound hospitals, food and wage remittances",
+          "cp": -10,
+          "ssp": 18,
+          "hip": 10,
+          "coh": 10,
+          "stance": "Respected"
+        },
+        {
+          "text": "Enforce closed compounds and strip searches",
+          "cp": 35,
+          "ssp": -20,
+          "hip": 10,
+          "coh": -6,
+          "stance": "Compound control"
+        }
+      ]
+    },
+    {
+      "id": "barnato",
+      "name": "Barney Barnato",
+      "role": "Kimberley mining magnate",
+      "portrait": "magnate",
+      "theme": "Deep mining capital",
+      "era": "1851–1897 • London & Kimberley",
+      "culture": "Kimberley diamond syndicates",
+      "bio": "Barnato arrived with little money, bought flooded claims, and built the Kimberley Central Mining Company.",
+      "significance": "Shows the shift from small diggers to large companies.",
+      "quote": "One man with a bucket cannot pump out a 400-foot pit! Only big companies with steam engines can mine blue ground.",
+      "choices": [
+        {
+          "text": "Consolidate flooded claims with steam pumps",
+          "cp": 28,
+          "ssp": -4,
+          "hip": 12,
+          "coh": 0,
+          "stance": "Company scale"
+        }
+      ]
+    }
+  ],
+  "gazette": {
+    "masthead": "The Kimberley Independent & Mining Record",
+    "date": "Kimberley · August 1885",
+    "headline": "Deep blue ground demands steam gear and closed compounds",
+    "sub": "Tens of thousands of African migrant workers walk from Pedi, Sotho and Tsonga territories",
+    "articles": [
+      {
+        "title": "The end of the small digger",
+        "body": "Roadway collapses and flooding bankrupt diggers who cannot afford steam winding gear."
+      },
+      {
+        "title": "Closed compounds introduced",
+        "body": "Workers are confined for three-to-six-month contracts and searched to halt illicit diamond buying."
+      }
+    ],
+    "notice": "Compound regulation: no contract worker may leave the gates without a signed pass."
+  },
+  "insight": {
+    "q": "What were the two main reasons mine owners introduced closed compounds for Black migrant workers in Kimberley?",
+    "options": [
+      "To prevent diamond smuggling (IDB) and to maintain strict control over a cheap, disciplined labour force.",
+      "To give workers free villas with their families.",
+      "To train workers to become independent claim owners."
+    ],
+    "correct": 0,
+    "explain": "Compounds confined workers to stop illicit diamond buying and enforce labour discipline."
+  }
+}

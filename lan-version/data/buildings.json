@@ -1,0 +1,178 @@
+{
+  "1": [
+    {
+      "id": "steam_mill",
+      "name": "Steam Mill",
+      "valid": [
+        "industrial",
+        "coalfield"
+      ],
+      "cost": 45,
+      "cp": 30,
+      "ssp": -10,
+      "coh": 0,
+      "hip": 0,
+      "cap": 0,
+      "desc": "High-output steam works (+30 CP/round income at half rate)."
+    },
+    {
+      "id": "tenements",
+      "name": "Back-to-Back Tenements",
+      "valid": [
+        "industrial",
+        "port",
+        "coalfield"
+      ],
+      "cost": 25,
+      "cp": 10,
+      "ssp": -12,
+      "coh": -4,
+      "hip": 0,
+      "cap": 2,
+      "desc": "Cheap crowded housing (+2 capacity)."
+    },
+    {
+      "id": "model_housing",
+      "name": "Model Housing & Water",
+      "valid": [
+        "industrial",
+        "port",
+        "coalfield",
+        "rural"
+      ],
+      "cost": 40,
+      "cp": 5,
+      "ssp": 14,
+      "coh": 6,
+      "hip": 0,
+      "cap": 2,
+      "desc": "Brick cottages and drainage (+2 capacity)."
+    },
+    {
+      "id": "chapel",
+      "name": "Chapel & Sunday School",
+      "valid": [
+        "industrial",
+        "port",
+        "coalfield",
+        "rural"
+      ],
+      "cost": 25,
+      "cp": 0,
+      "ssp": 10,
+      "coh": 14,
+      "hip": 8,
+      "cap": 0,
+      "desc": "Nonconformist chapel and literacy classes."
+    },
+    {
+      "id": "rail_spur",
+      "name": "Canal / Railway Spur",
+      "valid": [
+        "industrial",
+        "coalfield",
+        "port",
+        "rural"
+      ],
+      "cost": 35,
+      "cp": 20,
+      "ssp": 2,
+      "coh": 0,
+      "hip": 0,
+      "cap": 0,
+      "desc": "Cheaper coal and cloth transport."
+    }
+  ],
+  "2": [
+    {
+      "id": "sugar",
+      "name": "Natal Sugar Plantation",
+      "valid": [
+        "sugar"
+      ],
+      "cost": 45,
+      "cp": 30,
+      "ssp": -10,
+      "coh": 0,
+      "hip": 0,
+      "cap": 1,
+      "desc": "Export sugar estate dependent on indentured labour."
+    },
+    {
+      "id": "deep_gear",
+      "name": "Deep-Shaft Winding Gear",
+      "valid": [
+        "diamond"
+      ],
+      "cost": 50,
+      "cp": 35,
+      "ssp": -8,
+      "coh": 0,
+      "hip": 0,
+      "cap": 0,
+      "desc": "Steam hoists and pumps for deep blue ground."
+    },
+    {
+      "id": "compound",
+      "name": "Closed Worker Compound",
+      "valid": [
+        "diamond"
+      ],
+      "cost": 35,
+      "cp": 25,
+      "ssp": -16,
+      "coh": -6,
+      "hip": 0,
+      "cap": 2,
+      "desc": "Fenced barracks that curb smuggling but remove worker freedom."
+    },
+    {
+      "id": "mission",
+      "name": "Mission School & Press",
+      "valid": [
+        "colonial_port",
+        "kingdom",
+        "boer"
+      ],
+      "cost": 30,
+      "cp": 5,
+      "ssp": 10,
+      "coh": 14,
+      "hip": 10,
+      "cap": 0,
+      "desc": "Literacy, printing and a clinic."
+    },
+    {
+      "id": "temple",
+      "name": "Temple, Mosque & Mutual Aid",
+      "valid": [
+        "sugar",
+        "colonial_port",
+        "diamond"
+      ],
+      "cost": 30,
+      "cp": 5,
+      "ssp": 12,
+      "coh": 16,
+      "hip": 8,
+      "cap": 1,
+      "desc": "Faith and cultural solidarity hub."
+    },
+    {
+      "id": "clinic_rail",
+      "name": "Town Clinic & Cape Rail",
+      "valid": [
+        "colonial_port",
+        "diamond",
+        "boer"
+      ],
+      "cost": 40,
+      "cp": 18,
+      "ssp": 12,
+      "coh": 4,
+      "hip": 0,
+      "cap": 2,
+      "desc": "Sanitation, hospital care and rail supply."
+    }
+  ]
+}

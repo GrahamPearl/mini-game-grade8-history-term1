@@ -1,0 +1,41 @@
+[
+  {
+    "id": "owen",
+    "name": "Robert Owen",
+    "title": "Social Reformer",
+    "desc": "+10 SSP whenever you choose a reform option (E=0).",
+    "effect": {
+      "type": "reformSsp",
+      "value": 10
+    }
+  },
+  {
+    "id": "unionist",
+    "name": "Early Trade Unionist",
+    "title": "Worker Solidarity",
+    "desc": "Halves the unrest penalty when your exploitation streak reaches 2.",
+    "effect": {
+      "type": "halveUnrest"
+    }
+  },
+  {
+    "id": "barnato",
+    "name": "Barney Barnato",
+    "title": "Kimberley Magnate",
+    "desc": "+15% bidding power in auctions.",
+    "effect": {
+      "type": "bidBoost",
+      "value": 0.15
+    }
+  },
+  {
+    "id": "rhodes",
+    "name": "Cecil John Rhodes",
+    "title": "De Beers Founder",
+    "desc": "+60 CP end-of-game monopoly valuation bonus.",
+    "effect": {
+      "type": "endBonusCp",
+      "value": 60
+    }
+  }
+]

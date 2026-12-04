@@ -1,0 +1,130 @@
+{
+  "round": 5,
+  "act": 1,
+  "era": "c. 1811–1840s",
+  "title": "Worker Resistance, Luddites & Trade Unions",
+  "mapLayer": "UK_RESISTANCE_PROTEST_ZONES",
+  "highlight": [
+    "east_anglia",
+    "leeds",
+    "manchester",
+    "london"
+  ],
+  "context": "Facing starvation wages, threshing machines and dangerous factories, workers fight back: Luddites and Captain Swing smash machines, while the Tolpuddle Martyrs and others form early trade unions.",
+  "decision": {
+    "prompt": "How will you respond to worker resistance?",
+    "timeout": {
+      "cp": -10,
+      "ssp": -15
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": "Call in the militia, prosecute union organisers and blacklist strikers.",
+        "cp": 30,
+        "ssp": -25,
+        "E": 1,
+        "warn": "Risk: strikes and sabotage"
+      },
+      {
+        "id": "B",
+        "text": "Support the 1833 Factory Act and limited trade union recognition.",
+        "cp": 10,
+        "ssp": 15,
+        "E": 0
+      },
+      {
+        "id": "C",
+        "text": "Back the Chartist and co-operative movement with collective bargaining and fair stores.",
+        "cp": -15,
+        "ssp": 25,
+        "E": 0,
+        "unlock": {
+          "advisor": "unionist",
+          "minSsp": 60
+        }
+      }
+    ]
+  },
+  "characters": [
+    {
+      "id": "ludd",
+      "name": "Ned Ludd (spokesperson)",
+      "role": "Luddite handloom protester",
+      "portrait": "weaver",
+      "theme": "Resistance",
+      "era": "1811–1816 • Nottingham & Yorkshire",
+      "culture": "Artisan machine-breaking movement",
+      "bio": "Skilled weavers, taking the name of a legendary Ned Ludd, smashed frames that employers used to cut wages.",
+      "significance": "Early, violent resistance to unregulated mechanisation.",
+      "quote": "When machines are used to starve skilled families, our hammers will answer!",
+      "choices": [
+        {
+          "text": "Negotiate wage floors instead of sending troops",
+          "cp": -5,
+          "ssp": 10,
+          "hip": 14,
+          "coh": 4,
+          "stance": "Conciliation"
+        },
+        {
+          "text": "Deploy the militia",
+          "cp": 20,
+          "ssp": -18,
+          "hip": 8,
+          "coh": -6,
+          "stance": "Crackdown"
+        }
+      ]
+    },
+    {
+      "id": "loveless",
+      "name": "George Loveless",
+      "role": "Tolpuddle martyr and Methodist preacher",
+      "portrait": "preacher",
+      "theme": "Unions & faith",
+      "era": "1797–1874 • Tolpuddle, Dorset",
+      "culture": "Methodist lay preaching and trade unionism",
+      "bio": "Loveless founded a farm workers' union in 1834 after wage cuts, was transported to Australia, and returned after mass protests.",
+      "significance": "Connects religious conscience with the birth of British trade unions.",
+      "quote": "We injure no man; we unite peacefully so our families may eat honest bread.",
+      "choices": [
+        {
+          "text": "Recognise peaceful trade unions",
+          "cp": -8,
+          "ssp": 16,
+          "hip": 15,
+          "coh": 10,
+          "stance": "Union rights"
+        }
+      ]
+    }
+  ],
+  "gazette": {
+    "masthead": "The Poor Man's Guardian & Union Advocate",
+    "date": "London & Dorset · Spring 1834",
+    "headline": "Tolpuddle labourers sentenced over union oath",
+    "sub": "Mass protests follow Luddite and Swing unrest",
+    "articles": [
+      {
+        "title": "From frame-breaking to trade unions",
+        "body": "Luddites and Swing protesters smashed machines; workers now organise permanent unions to bargain."
+      },
+      {
+        "title": "Britain looks overseas",
+        "body": "Merchants and planners eye Southern Africa for sugar, wool and strategic ports."
+      }
+    ],
+    "notice": "Act I ends this round. Keep stability up to qualify for overseas expansion."
+  },
+  "insight": {
+    "q": "How did the goals of the Luddites differ from those of later trade unions?",
+    "options": [
+      "Luddites destroyed machines threatening skilled jobs, whereas unions organised workers collectively to bargain for wages, hours and laws.",
+      "Trade unions wanted to destroy all steam engines.",
+      "Luddites were factory owners protesting taxes."
+    ],
+    "correct": 0,
+    "explain": "Unions replaced machine-breaking with collective bargaining and legal reform."
+  }
+}

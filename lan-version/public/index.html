@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steam, Soil & Claim</title>
+<link rel="icon" href="/assets/icons/logo.svg">
+<link rel="stylesheet" href="/css/theme.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="/assets/icons/logo.svg" alt=""><div><h1>Steam, Soil &amp; Claim</h1><small id="act-line">Grade 8 History · CAPS Term 1</small></div></div>
+  <div class="chips">
+    <div class="chip" title="Capital Points"><img src="/assets/icons/coin.svg" alt=""><div><b id="s-cp" class="num">0</b><span>Capital</span></div></div>
+    <div class="chip" title="Social Stability Points (0–100)"><img src="/assets/icons/heart.svg" alt=""><div><b id="s-ssp" class="num">0</b><span>Stability</span></div></div>
+    <div class="chip" title="Historical Insight Points"><img src="/assets/icons/star.svg" alt=""><div><b id="s-hip" class="num">0</b><span>Insight</span></div></div>
+    <div class="chip" title="Community Cohesion"><img src="/assets/icons/cohesion.svg" alt=""><div><b id="s-coh" class="num">0</b><span>Cohesion</span></div></div>
+    <div class="chip" title="Total = CP + 3×SSP + 2×HIP + Cohesion"><div><b id="s-tot" class="num">0</b><span>Total score</span></div></div>
+  </div>
+  <div class="row">
+    <div class="chip"><div><b id="s-round" class="num">–</b><span>Round</span></div></div>
+    <div class="chip"><div><b id="s-timer" class="timer">--:--</b><span>Time left</span></div></div>
+    <button class="tbtn" id="b-sound" data-do="sound" title="Sound on/off">Sound on</button>
+    <button class="tbtn" data-do="leave">Log out</button>
+  </div>
+</header>
+<div id="banner" class="banner hidden"></div>
+<div class="brief">
+  <span class="era" id="b-era">–</span><strong id="b-title">Waiting for the teacher to start…</strong>
+  <span class="muted" id="b-layer"></span>
+  <span class="row" style="margin-left:auto"><span>Actions left: <b id="b-actions" class="num">0</b></span><span id="b-gate" class="pill"></span></span>
+</div>
+<main class="grid">
+  <section class="mapwrap">
+    <div class="maphead"><div><h2 id="map-title">Map</h2><p id="map-hint">Pick a region, then build or move workers.</p></div>
+      <div class="row"><span id="mig-banner" class="pill hidden">Choose a destination hex…</span><button class="tbtn" data-do="togglemap">Show other map</button></div></div>
+    <div class="mapbox"><svg id="map" viewBox="0 0 680 540" role="img" aria-label="Hex map"></svg><div class="legend" id="legend"></div></div>
+  </section>
+  <aside class="side">
+    <section class="card brass" id="decision"></section>
+    <section class="card" id="inspector"></section>
+    <section class="card" id="voices"></section>
+    <section class="card"><h3>Study tools</h3><div class="row">
+      <button class="btn alt" data-do="gazette" id="b-gaz">Read the Gazette</button>
+      <button class="btn alt" data-do="insight" id="b-ins">Insight check</button>
+      <button class="btn alt" data-do="overlays">Map overlays</button>
+      <button class="btn alt" data-do="advisors">Advisors</button></div>
+      <div class="row" style="margin-top:10px"><button class="btn" data-do="ready" id="b-ready">I am finished this round</button><span class="muted" id="ready-note"></span></div></section>
+    <section class="card"><h3>Class standings</h3><div id="board"></div></section>
+    <section class="log" id="log"></section>
+  </aside>
+</main>
+<div id="modal" class="overlay hidden"><div class="sheet" id="sheet"><header><h3 id="m-title"></h3><button class="xbtn" data-do="closemodal" aria-label="Close">×</button></header><div class="body" id="m-body"></div><footer id="m-foot"></footer></div></div>
+<div id="toast" class="toast hidden" role="status"></div>
+<script type="module" src="/js/learner.js"></script>
+</body></html>

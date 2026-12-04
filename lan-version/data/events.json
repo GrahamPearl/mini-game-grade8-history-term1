@@ -1,0 +1,90 @@
+[
+  {
+    "id": "harvest",
+    "cat": "Climate",
+    "act": 1,
+    "title": "1816 'Year Without a Summer'",
+    "desc": "Volcanic ash cools Europe; bread prices surge and rural families flood into towns.",
+    "cp": -10,
+    "ssp": -8,
+    "hip": 5,
+    "coh": 0
+  },
+  {
+    "id": "peterloo",
+    "cat": "Political",
+    "act": 1,
+    "title": "1819 Peterloo protest",
+    "desc": "Demands for working-class representation shake Manchester.",
+    "cp": -5,
+    "ssp": -5,
+    "hip": 10,
+    "coh": 4
+  },
+  {
+    "id": "rocket",
+    "cat": "Discovery",
+    "act": 1,
+    "title": "1829 Stephenson's Rocket",
+    "desc": "Liverpool–Manchester railway trials prove fast steam freight.",
+    "cp": 20,
+    "ssp": 0,
+    "hip": 5,
+    "coh": 0
+  },
+  {
+    "id": "davy",
+    "cat": "Discovery",
+    "act": 1,
+    "title": "1815 Davy safety lamp",
+    "desc": "Wire-gauze lamps reduce firedamp explosions in coal mines.",
+    "cp": 5,
+    "ssp": 8,
+    "hip": 5,
+    "coh": 2
+  },
+  {
+    "id": "drought",
+    "cat": "Climate",
+    "act": 2,
+    "title": "1862 Highveld & Karoo drought",
+    "desc": "Ox-wagon transport slows and interior crops wither.",
+    "cp": -12,
+    "ssp": -6,
+    "hip": 5,
+    "coh": 0
+  },
+  {
+    "id": "flood",
+    "cat": "Climate",
+    "act": 2,
+    "title": "1874 Vaal River floods",
+    "desc": "Heavy rains flood the Big Hole roadways and hurt small diggers.",
+    "cp": -15,
+    "ssp": -6,
+    "hip": 5,
+    "coh": 0
+  },
+  {
+    "id": "star",
+    "cat": "Discovery",
+    "act": 2,
+    "title": "1869 Star of South Africa",
+    "desc": "An 83.5-carat diamond found near Hopetown sparks an international rush.",
+    "cp": 25,
+    "ssp": 0,
+    "hip": 8,
+    "coh": 0
+  },
+  {
+    "id": "capegov",
+    "cat": "Political",
+    "act": 2,
+    "title": "1872 Cape Responsible Government",
+    "desc": "The Cape gains self-government amid debate over frontier and mining policy.",
+    "cp": 10,
+    "ssp": 4,
+    "hip": 8,
+    "coh": 2
+  }
+]

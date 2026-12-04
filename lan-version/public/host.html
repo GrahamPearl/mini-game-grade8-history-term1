@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steam, Soil & Claim · Teacher</title>
+<link rel="icon" href="/assets/icons/logo.svg">
+<link rel="stylesheet" href="/css/theme.css">
+</head>
+<body class="proj">
+<header class="top">
+  <div class="brand"><img src="/assets/icons/logo.svg" alt=""><div><h1>Steam, Soil &amp; Claim · Teacher</h1><small id="h-act">Classroom host</small></div></div>
+  <div class="chip"><div><b id="h-pin" class="num">----</b><span>Room PIN</span></div></div>
+  <div class="chip"><div><b id="h-url" class="num" style="font-size:14px">…</b><span>Learners open this address</span></div></div>
+  <div class="chip"><div><b id="h-round" class="num">–</b><span>Round</span></div></div>
+  <div class="chip"><div><b id="h-timer" class="timer">--:--</b><span>Time left</span></div></div>
+  <button class="tbtn" data-do="sound" id="b-sound">Sound on</button>
+</header>
+<div id="banner" class="banner hidden"></div>
+<div class="brief"><span class="era" id="h-era">–</span><strong id="h-title">Lobby: waiting for learners to join</strong><span class="muted" id="h-layer"></span><span id="h-count" class="pill" style="margin-left:auto"></span></div>
+<main class="grid">
+  <section class="mapwrap">
+    <div class="maphead"><div><h2 id="map-title">Map</h2><p>Class view: number of buildings the class has built in each region. Glowing regions are in focus this round.</p></div></div>
+    <div class="mapbox"><svg id="map" viewBox="0 0 680 540" role="img" aria-label="Class map"></svg><div class="legend" id="legend"></div></div>
+  </section>
+  <aside class="side">
+    <section class="card brass"><h3>Controls</h3><div class="ctrl" id="controls"></div><p class="sub" id="auction-note" style="margin-top:8px"></p></section>
+    <section class="card"><h3>Historical event for the whole class</h3><div class="row"><select id="ev-sel" style="flex:1"></select><button class="btn" data-do="event">Broadcast</button><button class="btn alt" data-do="randevent">Random</button></div></section>
+    <section class="card"><h3>Standings</h3><div style="overflow-x:auto"><table><thead><tr><th>#</th><th>Learner / team</th><th class="r">CP</th><th class="r">SSP</th><th class="r">HIP</th><th class="r">Coh</th><th class="r">Total</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+    <section class="card"><h3>Settings</h3>
+      <div class="row"><label class="f" style="flex:1">Seconds per round (0 = no timer)<input type="number" id="set-sec" min="0" step="10"></label><label class="f" style="flex:1">Act II gate points<input type="number" id="set-gate" min="0" step="25"></label></div>
+      <label class="row" style="margin-top:6px"><input type="checkbox" id="set-auto"> Resolve automatically when the timer ends or everyone is finished</label>
+      <div class="row" style="margin-top:8px"><button class="btn" data-do="saveset">Save settings</button><button class="btn alt" data-do="reload">Reload content files</button><button class="btn alt" data-do="reset">Reset game (remove players)</button></div></section>
+  </aside>
+</main>
+<div id="login" class="overlay"><div class="sheet"><header><h3>Teacher sign-in</h3></header><div class="body"><label class="f" for="pass">Teacher passcode</label><input id="pass" type="password" autocomplete="off"><p id="login-err" class="neg"></p></div><footer><button class="btn" data-do="login">Open teacher screen</button></footer></div></div>
+<div id="modal" class="overlay hidden"><div class="sheet" id="sheet"><header><h3 id="m-title"></h3><button class="xbtn" data-do="closemodal" aria-label="Close">×</button></header><div class="body" id="m-body"></div><footer id="m-foot"></footer></div></div>
+<div id="toast" class="toast hidden" role="status"></div>
+<script type="module" src="/js/host.js"></script>
+</body></html>

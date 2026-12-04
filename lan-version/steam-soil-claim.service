@@ -1,0 +1,12 @@
+# Optional Linux auto-start: copy to /etc/systemd/system/, edit paths/user, then:
+#   sudo systemctl enable --now steam-soil-claim
+[Unit]
+Description=Steam, Soil & Claim classroom server
+After=network.target
+[Service]
+WorkingDirectory=/opt/steam-soil-claim
+ExecStart=/usr/bin/node server/index.js
+Restart=on-failure
+User=www-data
+[Install]
+WantedBy=multi-user.target

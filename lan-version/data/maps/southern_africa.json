@@ -1,0 +1,206 @@
+{
+  "id": "southern_africa",
+  "act": 2,
+  "title": "Southern Africa from 1860",
+  "hexRadius": 44,
+  "backdrop": "M85,360 L145,465 L350,430 L515,305 L540,70 L185,65 L125,215 Z",
+  "terrain": {
+    "diamond": {
+      "label": "Diamond fields",
+      "color": "#0e7490",
+      "stroke": "#67e8f9"
+    },
+    "sugar": {
+      "label": "Natal sugar belt",
+      "color": "#15803d",
+      "stroke": "#86efac"
+    },
+    "kingdom": {
+      "label": "Independent kingdom",
+      "color": "#7e22ce",
+      "stroke": "#d8b4fe"
+    },
+    "boer": {
+      "label": "Boer republic",
+      "color": "#9a3412",
+      "stroke": "#fdba74"
+    },
+    "colonial_port": {
+      "label": "Colonial port / mission",
+      "color": "#1d4ed8",
+      "stroke": "#93c5fd"
+    }
+  },
+  "flows": [
+    [
+      "durban",
+      "pietermaritzburg"
+    ],
+    [
+      "pedi_tsonga",
+      "kimberley"
+    ],
+    [
+      "cape_town",
+      "kimberley"
+    ]
+  ],
+  "hexes": [
+    {
+      "id": "pedi_tsonga",
+      "name": "Pedi & Tsonga",
+      "col": 5,
+      "row": 0,
+      "terrain": "kingdom",
+      "pop": 3,
+      "cap": 4,
+      "buildings": [
+        "Homesteads"
+      ],
+      "desc": "Northern societies whose young men later walked hundreds of kilometres to work for wages."
+    },
+    {
+      "id": "pretoria",
+      "name": "Pretoria (SAR)",
+      "col": 4,
+      "row": 1,
+      "terrain": "boer",
+      "pop": 2,
+      "cap": 3,
+      "buildings": [
+        "Boer Farms"
+      ],
+      "desc": "Capital of the South African Republic (Transvaal)."
+    },
+    {
+      "id": "kuruman",
+      "name": "Kuruman Mission",
+      "col": 2,
+      "row": 1,
+      "terrain": "colonial_port",
+      "pop": 2,
+      "cap": 3,
+      "buildings": [
+        "Mission Press"
+      ],
+      "desc": "London Missionary Society station; Robert Moffat's Setswana printing press."
+    },
+    {
+      "id": "griqualand",
+      "name": "Griqualand West",
+      "col": 2,
+      "row": 2,
+      "terrain": "diamond",
+      "pop": 2,
+      "cap": 3,
+      "buildings": [
+        "River Diggings"
+      ],
+      "desc": "Disputed by the Griqua, Tswana, Boer republics and Britain; annexed 1871."
+    },
+    {
+      "id": "kimberley",
+      "name": "Kimberley",
+      "col": 3,
+      "row": 2,
+      "terrain": "diamond",
+      "pop": 3,
+      "cap": 4,
+      "buildings": [
+        "Surface Claims"
+      ],
+      "desc": "Site of the Big Hole, later closed compounds and De Beers."
+    },
+    {
+      "id": "bloemfontein",
+      "name": "Bloemfontein (OFS)",
+      "col": 4,
+      "row": 2,
+      "terrain": "boer",
+      "pop": 2,
+      "cap": 3,
+      "buildings": [
+        "Wool Farms"
+      ],
+      "desc": "Capital of the Orange Free State, which contested the diamond fields."
+    },
+    {
+      "id": "zululand",
+      "name": "Zululand (Ulundi)",
+      "col": 5,
+      "row": 2,
+      "terrain": "kingdom",
+      "pop": 3,
+      "cap": 4,
+      "buildings": [
+        "Royal Homestead"
+      ],
+      "desc": "Independent Zulu Kingdom under Mpande and Cetshwayo, self-sufficient in land and cattle."
+    },
+    {
+      "id": "hopetown",
+      "name": "Hopetown / Vaal",
+      "col": 2,
+      "row": 3,
+      "terrain": "diamond",
+      "pop": 2,
+      "cap": 3,
+      "buildings": [
+        "Alluvial Camp"
+      ],
+      "desc": "Eureka diamond found here in 1867."
+    },
+    {
+      "id": "pietermaritzburg",
+      "name": "Pietermaritzburg",
+      "col": 4,
+      "row": 3,
+      "terrain": "colonial_port",
+      "pop": 2,
+      "cap": 3,
+      "buildings": [
+        "Colonial Admin"
+      ],
+      "desc": "Capital of the Colony of Natal."
+    },
+    {
+      "id": "durban",
+      "name": "Durban / Port Natal",
+      "col": 5,
+      "row": 3,
+      "terrain": "sugar",
+      "pop": 3,
+      "cap": 4,
+      "buildings": [
+        "Harbour & Sugar"
+      ],
+      "desc": "Landing port of the SS Truro (1860) carrying indentured labourers."
+    },
+    {
+      "id": "port_elizabeth",
+      "name": "Port Elizabeth",
+      "col": 3,
+      "row": 4,
+      "terrain": "colonial_port",
+      "pop": 2,
+      "cap": 3,
+      "buildings": [
+        "Wool & Freight Port"
+      ],
+      "desc": "Eastern Cape gateway for diggers and machinery heading north."
+    },
+    {
+      "id": "cape_town",
+      "name": "Cape Town",
+      "col": 1,
+      "row": 5,
+      "terrain": "colonial_port",
+      "pop": 3,
+      "cap": 4,
+      "buildings": [
+        "Table Bay Docks"
+      ],
+      "desc": "Cape Colony capital and terminus of the railway to Kimberley."
+    }
+  ]
+}

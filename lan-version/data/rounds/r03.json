@@ -1,0 +1,136 @@
+{
+  "round": 3,
+  "act": 1,
+  "era": "c. 1815–1830",
+  "title": "Rapid Urbanisation & Living Conditions",
+  "mapLayer": "UK_RURAL_TO_URBAN_MIGRATION",
+  "highlight": [
+    "manchester",
+    "leeds",
+    "midlands",
+    "east_anglia"
+  ],
+  "context": "Landless farm workers pour into industrial cities. Speculative builders throw up cheap back-to-back slums with no sewers or clean water.",
+  "decision": {
+    "prompt": "How will you house your workforce?",
+    "timeout": {
+      "cp": 0,
+      "ssp": -10
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": "Build cheap back-to-back tenements and ignore sanitation to keep rents high.",
+        "cp": 40,
+        "ssp": -25,
+        "E": 1,
+        "warn": "Risk: cholera outbreak if stability is below 35",
+        "trigger": {
+          "sspBelow": 35,
+          "cp": -15,
+          "ssp": -10,
+          "msg": "Cholera outbreak! Sickness empties the mills."
+        }
+      },
+      {
+        "id": "B",
+        "text": "Build company housing with shared water pumps and basic drainage.",
+        "cp": 15,
+        "ssp": 10,
+        "E": 0
+      },
+      {
+        "id": "C",
+        "text": "Build a model industrial village with clean housing, schools and fair shop prices (Robert Owen style).",
+        "cp": -15,
+        "ssp": 25,
+        "E": 0,
+        "unlock": {
+          "advisor": "owen",
+          "minSsp": 65
+        }
+      }
+    ]
+  },
+  "characters": [
+    {
+      "id": "owen",
+      "name": "Robert Owen",
+      "role": "Social reformer, New Lanark",
+      "portrait": "reformer",
+      "theme": "Reform",
+      "era": "1771–1858 • New Lanark, Scotland",
+      "culture": "Utopian socialism and the co-operative movement",
+      "bio": "Owen managed the New Lanark mills, banned child labour under ten, built clean housing and infant schools, and stayed profitable.",
+      "significance": "Proved that humane conditions can raise health and productivity.",
+      "quote": "Invest in human character as carefully as you oil your steam engines.",
+      "choices": [
+        {
+          "text": "Adopt Owen's New Lanark welfare model",
+          "cp": -5,
+          "ssp": 12,
+          "hip": 10,
+          "coh": 10,
+          "stance": "Inspired"
+        }
+      ]
+    },
+    {
+      "id": "grimsby",
+      "name": "Mr Grimsby",
+      "role": "Speculative tenement builder",
+      "portrait": "merchant",
+      "theme": "Urbanisation",
+      "era": "c. 1780–1845 • Industrial North",
+      "culture": "Unregulated property speculation",
+      "bio": "With no town planning laws, builders crammed cheap homes beside factories and skipped drains and clean water.",
+      "significance": "Explains why rapid urban growth caused overcrowding and disease.",
+      "quote": "Workers need cheap rooms within sound of the mill bell, not expensive sewers!",
+      "choices": [
+        {
+          "text": "Approve dense tenements",
+          "cp": 20,
+          "ssp": -18,
+          "hip": 0,
+          "coh": -8,
+          "stance": "Profit-driven"
+        },
+        {
+          "text": "Mandate drains and clean-water pumps",
+          "cp": -10,
+          "ssp": 15,
+          "hip": 10,
+          "coh": 8,
+          "stance": "Reluctant"
+        }
+      ]
+    }
+  ],
+  "gazette": {
+    "masthead": "The Manchester Guardian & Reformer",
+    "date": "Manchester · November 1832",
+    "headline": "Cholera strikes overcrowded back-to-back tenements",
+    "sub": "The Medical Board warns that open sewage and polluted rivers threaten towns",
+    "articles": [
+      {
+        "title": "Manchester's population triples",
+        "body": "Up to forty families share one privy and standpipe; sewage drains into the River Irwell."
+      },
+      {
+        "title": "Chapels and friendly societies step in",
+        "body": "Congregations pool pennies for burials, sickness relief and clean-water petitions."
+      }
+    ],
+    "notice": "Board of Health: boil all pump water."
+  },
+  "insight": {
+    "q": "Which combination best explains why cholera and typhus spread so fast in 19th-century British industrial towns?",
+    "options": [
+      "Overcrowded back-to-back housing, open sewage and polluted drinking water.",
+      "Too many public parks and wide avenues.",
+      "A shortage of textile factories."
+    ],
+    "correct": 0,
+    "explain": "Dense slums let human waste contaminate drinking water, spreading waterborne disease."
+  }
+}

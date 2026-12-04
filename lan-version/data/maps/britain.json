@@ -1,0 +1,202 @@
+{
+  "id": "britain",
+  "act": 1,
+  "title": "Industrial Britain",
+  "hexRadius": 44,
+  "backdrop": "M180,35 L395,40 L455,210 L495,335 L430,435 L165,455 L155,310 L195,180 Z",
+  "terrain": {
+    "coalfield": {
+      "label": "Coalfield & iron",
+      "color": "#374151",
+      "stroke": "#9ca3af"
+    },
+    "industrial": {
+      "label": "Industrial hub",
+      "color": "#7c2d12",
+      "stroke": "#fdba74"
+    },
+    "port": {
+      "label": "Trade port",
+      "color": "#1e3a8a",
+      "stroke": "#93c5fd"
+    },
+    "rural": {
+      "label": "Rural farmland",
+      "color": "#3f6212",
+      "stroke": "#bef264"
+    }
+  },
+  "flows": [
+    [
+      "east_anglia",
+      "london"
+    ],
+    [
+      "midlands",
+      "manchester"
+    ],
+    [
+      "liverpool",
+      "manchester"
+    ]
+  ],
+  "hexes": [
+    {
+      "id": "glasgow",
+      "name": "Glasgow",
+      "col": 2,
+      "row": 0,
+      "terrain": "port",
+      "pop": 2,
+      "cap": 3,
+      "buildings": [
+        "Shipyard"
+      ],
+      "desc": "Clyde shipbuilding and tobacco/cotton port linking Scotland to Atlantic trade."
+    },
+    {
+      "id": "newcastle",
+      "name": "Newcastle",
+      "col": 4,
+      "row": 0,
+      "terrain": "coalfield",
+      "pop": 2,
+      "cap": 3,
+      "buildings": [
+        "Colliery"
+      ],
+      "desc": "North-East coalfield supplying coal to London and early steam engines."
+    },
+    {
+      "id": "leeds",
+      "name": "Leeds",
+      "col": 3,
+      "row": 1,
+      "terrain": "industrial",
+      "pop": 2,
+      "cap": 3,
+      "buildings": [
+        "Woollen Mill"
+      ],
+      "desc": "Yorkshire woollen centre mechanising with steam power."
+    },
+    {
+      "id": "liverpool",
+      "name": "Liverpool",
+      "col": 2,
+      "row": 2,
+      "terrain": "port",
+      "pop": 3,
+      "cap": 4,
+      "buildings": [
+        "Cotton Docks"
+      ],
+      "desc": "Atlantic port importing raw cotton; slave-trade wealth flowed into industry."
+    },
+    {
+      "id": "manchester",
+      "name": "Manchester",
+      "col": 3,
+      "row": 2,
+      "terrain": "industrial",
+      "pop": 3,
+      "cap": 4,
+      "buildings": [
+        "Cotton Mill"
+      ],
+      "desc": "'Cottonopolis': cotton factories beside the Lancashire coalfields."
+    },
+    {
+      "id": "sheffield",
+      "name": "Sheffield",
+      "col": 4,
+      "row": 2,
+      "terrain": "coalfield",
+      "pop": 2,
+      "cap": 3,
+      "buildings": [
+        "Iron Foundry"
+      ],
+      "desc": "Steel and cutlery town fuelled by Pennine coal and iron ore."
+    },
+    {
+      "id": "birmingham",
+      "name": "Birmingham",
+      "col": 3,
+      "row": 3,
+      "terrain": "industrial",
+      "pop": 2,
+      "cap": 4,
+      "buildings": [
+        "Steam Workshop"
+      ],
+      "desc": "Midlands metalware hub where Boulton and Watt built steam engines."
+    },
+    {
+      "id": "east_anglia",
+      "name": "East Anglia",
+      "col": 5,
+      "row": 3,
+      "terrain": "rural",
+      "pop": 3,
+      "cap": 3,
+      "buildings": [
+        "Enclosure Farms"
+      ],
+      "desc": "Farmland hit by enclosures and threshing machines (Swing Riots, 1830)."
+    },
+    {
+      "id": "cardiff",
+      "name": "Cardiff & Valleys",
+      "col": 2,
+      "row": 4,
+      "terrain": "coalfield",
+      "pop": 2,
+      "cap": 3,
+      "buildings": [
+        "Ironworks"
+      ],
+      "desc": "South Wales coal and iron valleys; chapels fostered literacy and solidarity."
+    },
+    {
+      "id": "midlands",
+      "name": "Rural Midlands",
+      "col": 3,
+      "row": 4,
+      "terrain": "rural",
+      "pop": 3,
+      "cap": 3,
+      "buildings": [
+        "Cottage Looms"
+      ],
+      "desc": "Handloom villages facing competition from steam factories."
+    },
+    {
+      "id": "london",
+      "name": "London",
+      "col": 4,
+      "row": 4,
+      "terrain": "port",
+      "pop": 4,
+      "cap": 5,
+      "buildings": [
+        "Merchant Bank",
+        "Thames Docks"
+      ],
+      "desc": "Imperial capital, banking centre and Parliament."
+    },
+    {
+      "id": "bristol",
+      "name": "Bristol",
+      "col": 2,
+      "row": 5,
+      "terrain": "port",
+      "pop": 2,
+      "cap": 3,
+      "buildings": [
+        "Sugar Refinery"
+      ],
+      "desc": "Western port tied to the Atlantic trade and colonial sugar."
+    }
+  ]
+}

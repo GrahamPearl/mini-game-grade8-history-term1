@@ -1,0 +1,129 @@
+{
+  "round": 2,
+  "act": 1,
+  "era": "c. 1780–1815",
+  "title": "Steam Power, Coal & Iron Expansion",
+  "mapLayer": "UK_COALFIELDS_CANALS",
+  "highlight": [
+    "manchester",
+    "birmingham",
+    "cardiff",
+    "sheffield"
+  ],
+  "context": "James Watt's improved steam engine frees factories from fast rivers. Production shifts toward the coalfields of the Midlands and the North.",
+  "decision": {
+    "prompt": "How will you power and move your industry?",
+    "timeout": {
+      "cp": 0,
+      "ssp": -5
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": "Sink deep coal shafts without ventilation upgrades and run steam looms day and night.",
+        "cp": 55,
+        "ssp": -20,
+        "E": 1,
+        "warn": "Risk: mine disasters and strikes"
+      },
+      {
+        "id": "B",
+        "text": "Build canals and steam foundries with basic safety rules and 12-hour shifts.",
+        "cp": 35,
+        "ssp": 0,
+        "E": 0,
+        "tags": [
+          "transport"
+        ]
+      },
+      {
+        "id": "C",
+        "text": "Slow transition: village coal co-operatives and shallow pits.",
+        "cp": 10,
+        "ssp": 10,
+        "E": 0
+      }
+    ]
+  },
+  "characters": [
+    {
+      "id": "boulton",
+      "name": "Matthew Boulton (circle)",
+      "role": "Soho steam foundry partner",
+      "portrait": "merchant",
+      "theme": "Technology",
+      "era": "1728–1809 • Birmingham",
+      "culture": "Lunar Society and industrial engineering",
+      "bio": "With James Watt, Boulton manufactured rotary steam engines that drove mills, collieries and ironworks.",
+      "significance": "Explains why industry moved from rivers to coalfield cities.",
+      "quote": "Steam power knows no dry summer! Build near the coalfields and link your foundries by canal.",
+      "choices": [
+        {
+          "text": "Run 24-hour coal and steam shifts",
+          "cp": 30,
+          "ssp": -12,
+          "hip": 10,
+          "coh": 0,
+          "stance": "Max output"
+        },
+        {
+          "text": "Invest in ventilation shafts and canal links",
+          "cp": 15,
+          "ssp": 4,
+          "hip": 12,
+          "coh": 2,
+          "stance": "Safe growth"
+        }
+      ]
+    },
+    {
+      "id": "evans",
+      "name": "Dai Evans",
+      "role": "South Wales collier",
+      "portrait": "weaver",
+      "theme": "Labour",
+      "era": "c. 1775–1838 • Merthyr & Cardiff",
+      "culture": "Welsh chapel and mining brotherhood",
+      "bio": "Thousands migrated into the Welsh valleys to hew coal and smelt iron in dangerous conditions.",
+      "significance": "Shows the human cost of the coal that powered steam.",
+      "quote": "We hew the coal that drives the empire's engines, yet choke on dust in unventilated seams!",
+      "choices": [
+        {
+          "text": "Fund pit timbering and safety lamps",
+          "cp": -10,
+          "ssp": 12,
+          "hip": 12,
+          "coh": 6,
+          "stance": "Safety first"
+        }
+      ]
+    }
+  ],
+  "gazette": {
+    "masthead": "The Birmingham Gazette & Iron Times",
+    "date": "Birmingham · Spring 1802",
+    "headline": "Watt engines free mills from rivers; coal towns boom",
+    "sub": "Canals link Midlands ironworks to Liverpool and London",
+    "articles": [
+      {
+        "title": "Shift to coalfields reshapes the map",
+        "body": "Factories now cluster around Manchester, Sheffield and South Wales, where coal is cheap."
+      },
+      {
+        "title": "Deep pits alarm colliers",
+        "body": "Miners face roof collapses and deadly firedamp as coal demand doubles."
+      }
+    ],
+    "notice": "Canal notice: barges carrying Lancashire coal now reach Manchester in half a day."
+  },
+  "insight": {
+    "q": "Looking at the coalfield map, why did towns like Manchester and Birmingham grow rapidly once steam engines replaced waterwheels?",
+    "options": [
+      "Factories no longer needed fast rivers and moved close to coal mines for cheap fuel and iron.",
+      "Coal could only be burned in coastal ports.",
+      "Parliament outlawed farming in the Midlands."
+    ],
+    "correct": 0,
+    "explain": "Steam let factories run year-round beside coalfields and transport links."
+  }
+}

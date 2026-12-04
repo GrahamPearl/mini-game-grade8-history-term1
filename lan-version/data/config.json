@@ -1,0 +1,54 @@
+{
+  "_help": "Edit numbers here to rebalance the whole game. No code changes needed.",
+  "server": {
+    "port": 8080,
+    "adminPasscode": "CAPS8",
+    "defaultPin": "1860",
+    "autosaveSeconds": 3
+  },
+  "start": {
+    "cp": 100,
+    "ssp": 60,
+    "hip": 20,
+    "coh": 50,
+    "streak": 0
+  },
+  "actionsPerRound": 2,
+  "room": {
+    "roundSeconds": 200,
+    "autoResolve": true
+  },
+  "rules": {
+    "exploitThreshold": -15,
+    "streakMultiplier": 1.5,
+    "streakSlope": 5,
+    "unrestBelow": 25,
+    "unrestMultiplier": 0.75,
+    "insightFastSec": 15,
+    "insightSlowSec": 30,
+    "insightFastHip": 25,
+    "insightSlowHip": 15,
+    "gazetteHip": 5,
+    "sspWeight": 3,
+    "hipWeight": 2,
+    "cohWeight": 1,
+    "passiveShare": 0.5,
+    "railBonus": 10,
+    "migration": {
+      "okCp": 10,
+      "okHip": 5,
+      "crowdSsp": -10
+    }
+  },
+  "gate": {
+    "afterRound": 5,
+    "minScore": 500,
+    "minSsp": 25,
+    "bonusCp": 50,
+    "crisisSspBonus": 25,
+    "crisisSkipRound": 6
+  },
+  "auction": {
+    "seconds": 30
+  }
+}

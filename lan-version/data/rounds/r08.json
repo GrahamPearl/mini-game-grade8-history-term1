@@ -1,0 +1,133 @@
+{
+  "round": 8,
+  "act": 2,
+  "era": "1867–1871",
+  "title": "The 1867 Diamond Discovery & Griqualand West Claims",
+  "mapLayer": "KIMBERLEY_GRIQUALAND_CLAIMS",
+  "highlight": [
+    "hopetown",
+    "griqualand",
+    "kimberley",
+    "kuruman"
+  ],
+  "context": "After the Eureka and Star of South Africa diamonds are found near the Orange and Vaal rivers, thousands of diggers rush to Kimberley ('New Rush'). Britain annexes Griqualand West in 1871 despite Griqua, Tswana and Boer claims. At first the rule is one person, one claim (31 ft × 31 ft) and Black claim-holders work alongside white diggers.",
+  "decision": {
+    "prompt": "What will you do about claims and rights on the diggings?",
+    "timeout": {
+      "cp": 0,
+      "ssp": -5
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": "Back British annexation and push to strip Black diggers of claim rights.",
+        "cp": 55,
+        "ssp": -25,
+        "E": 1
+      },
+      {
+        "id": "B",
+        "text": "Respect 'one person, one claim' and co-operative sorting.",
+        "cp": 30,
+        "ssp": 10,
+        "E": 0
+      },
+      {
+        "id": "C",
+        "text": "Supply transport, timber and provisions to the mining camp.",
+        "cp": 35,
+        "ssp": 5,
+        "E": 0,
+        "tags": [
+          "transport"
+        ]
+      }
+    ]
+  },
+  "auction": {
+    "title": "Claim Auction: Surface claims at the Big Hole",
+    "prizeValue": 60,
+    "prizeText": "A high-yield surface claim near Colesberg Kopje."
+  },
+  "characters": [
+    {
+      "id": "waterboer",
+      "name": "Nicolaas Waterboer",
+      "role": "Griqua kaptein",
+      "portrait": "hat",
+      "theme": "Land & sovereignty",
+      "era": "1819–1896 • Griquatown",
+      "culture": "Griqua Christian and pastoral community",
+      "bio": "Waterboer sought British protection against Boer expansion, only for Britain to annex Griqualand West and sideline Griqua land rights.",
+      "significance": "Shows how mineral discoveries led colonial powers to seize land.",
+      "quote": "These diamond plains belong to our Griqua people, yet British officials annex our land and ignore our treaties!",
+      "choices": [
+        {
+          "text": "Protect Griqua and Black claim-holders' rights",
+          "cp": 12,
+          "ssp": 14,
+          "hip": 15,
+          "coh": 8,
+          "stance": "Equitable"
+        },
+        {
+          "text": "Back laws stripping Black diggers of claims",
+          "cp": 32,
+          "ssp": -18,
+          "hip": 10,
+          "coh": -6,
+          "stance": "Exclusionary"
+        }
+      ]
+    },
+    {
+      "id": "moffat",
+      "name": "Rev. Robert Moffat",
+      "role": "Kuruman missionary and translator",
+      "portrait": "preacher",
+      "theme": "Mission & literacy",
+      "era": "1795–1883 • Kuruman",
+      "culture": "London Missionary Society and Setswana printing",
+      "bio": "Moffat translated the Bible into Setswana and ran one of the region's earliest printing presses, training African teachers and interpreters.",
+      "significance": "Missions brought literacy and also reshaped customs.",
+      "quote": "Our Setswana press at Kuruman teaches literacy so communities can read the treaties signed around them.",
+      "choices": [
+        {
+          "text": "Support Kuruman school and legal literacy",
+          "cp": -5,
+          "ssp": 10,
+          "hip": 15,
+          "coh": 12,
+          "stance": "Education & press"
+        }
+      ]
+    }
+  ],
+  "gazette": {
+    "masthead": "The Diamond Field News & Griqualand Chronicle",
+    "date": "New Rush (Kimberley) · October 1871",
+    "headline": "Britain annexes Griqualand West as thousands rush to the Big Hole",
+    "sub": "Competing claims of Griqua, Tswana, Boer republics and diggers spark dispute",
+    "articles": [
+      {
+        "title": "From Eureka to Colesberg Kopje",
+        "body": "After the 1867 Eureka find and the 1869 Star of South Africa, diggers swarm the Kopje under 'one person, one claim'."
+      },
+      {
+        "title": "Britain overrides competing claims",
+        "body": "Britain annexed Griqualand West in October 1871 for imperial control and revenue."
+      }
+    ],
+    "notice": "Claim inspector: register all 31 × 31 ft claims at the magistrate's office."
+  },
+  "insight": {
+    "q": "Why did Britain annex Griqualand West in 1871 shortly after diamonds were discovered near Kimberley?",
+    "options": [
+      "Britain wanted imperial control over the mineral wealth and tax revenue, overriding Griqua, Tswana and Boer claims.",
+      "To turn Kimberley into a nature reserve.",
+      "The Boer republics asked Britain to take over their farms."
+    ],
+    "correct": 0,
+    "explain": "Annexation secured the diamond fields for the Empire."
+  }
+}

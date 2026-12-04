@@ -1,0 +1,154 @@
+{
+  "round": 1,
+  "act": 1,
+  "era": "c. 1760–1780",
+  "title": "Wealth from Trade & the End of Cottage Industry",
+  "mapLayer": "UK_RURAL_COTTON_PORTS",
+  "highlight": [
+    "liverpool",
+    "bristol",
+    "midlands"
+  ],
+  "context": "Merchants have built capital from the Atlantic slave trade and colonial sugar and cotton plantations. Spinning machines make hand-spinning in rural cottages too slow to compete.",
+  "decision": {
+    "prompt": "How will you use merchant capital?",
+    "timeout": {
+      "cp": 0,
+      "ssp": -5
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": "Invest slave-trade and merchant capital in water-powered mills and undercut cottage spinners.",
+        "cp": 45,
+        "ssp": -15,
+        "E": 1
+      },
+      {
+        "id": "B",
+        "text": "Run a hybrid putting-out and small workshop system, introducing machines gradually.",
+        "cp": 25,
+        "ssp": 5,
+        "E": 0
+      },
+      {
+        "id": "C",
+        "text": "Protect guilds and restrict mechanisation to preserve rural livelihoods.",
+        "cp": 5,
+        "ssp": 15,
+        "E": 0
+      }
+    ]
+  },
+  "characters": [
+    {
+      "id": "vance",
+      "name": "Alderman Vance",
+      "role": "Liverpool cotton merchant",
+      "portrait": "merchant",
+      "theme": "Capital",
+      "era": "c. 1735–1802 • Liverpool",
+      "culture": "Atlantic merchant and banking class",
+      "bio": "Merchants like Vance turned profits from the transatlantic slave trade and plantation crops into canals, banks and early textile machinery.",
+      "significance": "Shows how global trade wealth financed Britain's early Industrial Revolution.",
+      "quote": "Ships bring raw cotton to Liverpool. Invest in water-powered mills now and triple our yarn exports!",
+      "choices": [
+        {
+          "text": "Back rapid factory expansion",
+          "cp": 25,
+          "ssp": -8,
+          "hip": 10,
+          "coh": 0,
+          "stance": "Capitalist"
+        },
+        {
+          "text": "Pair mills with village putting-out contracts",
+          "cp": 12,
+          "ssp": 4,
+          "hip": 12,
+          "coh": 4,
+          "stance": "Balanced"
+        }
+      ]
+    },
+    {
+      "id": "crompton",
+      "name": "Hannah Crompton",
+      "role": "Midlands cottage spinner",
+      "portrait": "weaver",
+      "theme": "Social impact",
+      "era": "c. 1750–1815 • Rural Midlands",
+      "culture": "Cottage industry and parish life",
+      "bio": "Families spun wool and cotton at home beside small farms. Mechanisation broke the rhythm of household production.",
+      "significance": "Shows the shift from domestic industry to factory labour.",
+      "quote": "We worked at our own pace beside our children. These water-frames are emptying whole villages!",
+      "choices": [
+        {
+          "text": "Fund parish loom co-operatives and fair yarn rates",
+          "cp": -5,
+          "ssp": 12,
+          "hip": 12,
+          "coh": 8,
+          "stance": "Protective"
+        },
+        {
+          "text": "Offer relocation stipends to mill towns",
+          "cp": 10,
+          "ssp": 2,
+          "hip": 10,
+          "coh": 2,
+          "stance": "Transition"
+        }
+      ]
+    },
+    {
+      "id": "preacher1",
+      "name": "Methodist chapel preacher",
+      "role": "Nonconformist educator",
+      "portrait": "preacher",
+      "theme": "Faith & literacy",
+      "era": "c. 1740–1820 • Industrial parishes",
+      "culture": "Methodist and Nonconformist chapels",
+      "bio": "Chapels spread in new mill and mining districts neglected by older parish churches, teaching working people to read and organise.",
+      "significance": "Many early union and Chartist leaders learned literacy in chapels.",
+      "quote": "Where new towns spring up without schools, families lose hope. Let us open Sunday schools.",
+      "choices": [
+        {
+          "text": "Support chapel Sunday schools",
+          "cp": -5,
+          "ssp": 8,
+          "hip": 12,
+          "coh": 12,
+          "stance": "Community"
+        }
+      ]
+    }
+  ],
+  "gazette": {
+    "masthead": "The Northern Star & Manchester Chronicle",
+    "date": "Manchester · Autumn 1775",
+    "headline": "Water-frames and spinning jennies transform Lancashire",
+    "sub": "Merchants from Liverpool and Bristol invest shipping fortunes in mills",
+    "articles": [
+      {
+        "title": "Atlantic trade wealth builds mills",
+        "body": "Merchants are investing profits from the Atlantic trade and West Indian sugar in water-powered spinning mills."
+      },
+      {
+        "title": "Cottage spinners petition magistrates",
+        "body": "Hand-spinners warn that the new frames out-produce twenty cottage wheels."
+      }
+    ],
+    "notice": "Wanted: sober families with nimble-fingered children for mill work. Sunday reading classes at the Wesleyan Chapel."
+  },
+  "insight": {
+    "q": "Why did ports like Liverpool and Bristol play a major role in funding Britain's early Industrial Revolution?",
+    "options": [
+      "Profits from the transatlantic slave trade and slave-grown plantation crops supplied investment capital for factories and inventions.",
+      "They had the largest underground coal mines in Britain.",
+      "They banned overseas trade to protect local farmers."
+    ],
+    "correct": 0,
+    "explain": "Wealth from the Atlantic slave trade and plantation goods financed banks, canals and early mills."
+  }
+}

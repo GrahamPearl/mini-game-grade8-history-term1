@@ -1,0 +1,133 @@
+{
+  "round": 10,
+  "act": 2,
+  "era": "1888",
+  "title": "Monopoly Consolidation: Rhodes, Barnato & De Beers",
+  "mapLayer": "DE_BEERS_MONOPOLY_GLOBAL_EXPORT",
+  "highlight": [
+    "kimberley",
+    "cape_town",
+    "port_elizabeth"
+  ],
+  "context": "Hundreds of competing claims make prices unstable and deep pumping impossible. Cecil John Rhodes, backed by Rothschild capital, buys out rivals and merges with Barney Barnato's Kimberley Central in 1888 to form De Beers Consolidated Mines, a near-total monopoly on world diamonds.",
+  "decision": {
+    "prompt": "What shape should the diamond industry take?",
+    "timeout": {
+      "cp": 0,
+      "ssp": -5
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": "Form a total monopoly (the De Beers model), restrict supply to keep prices high and dominate Cape politics.",
+        "cp": 80,
+        "ssp": -20,
+        "E": 1,
+        "unlock": {
+          "advisor": "rhodes",
+          "minCp": 450
+        }
+      },
+      {
+        "id": "B",
+        "text": "Form a joint-stock company with safety and wage standards, reinvesting in town infrastructure.",
+        "cp": 45,
+        "ssp": 15,
+        "E": 0
+      },
+      {
+        "id": "C",
+        "text": "Advocate public mineral royalties and worker representation to fund schools, railways and protections.",
+        "cp": 15,
+        "ssp": 25,
+        "E": 0
+      }
+    ]
+  },
+  "auction": {
+    "title": "Final Consolidation Auction: remaining claims",
+    "prizeValue": 120,
+    "prizeText": "The last independent claims, buying a larger share of Kimberley."
+  },
+  "characters": [
+    {
+      "id": "rhodes",
+      "name": "Cecil John Rhodes",
+      "role": "Founder, De Beers Consolidated Mines",
+      "portrait": "magnate",
+      "theme": "Monopoly & empire",
+      "era": "1853–1902 • Kimberley & Cape Colony",
+      "culture": "British imperialism and monopoly capitalism",
+      "bio": "Rhodes bought up claims with London finance and merged with Barnato in 1888. He became Prime Minister of the Cape Colony in 1890.",
+      "significance": "Illustrates monopoly capitalism and imperial expansion.",
+      "quote": "If we control the entire supply of diamonds, we control the world price.",
+      "choices": [
+        {
+          "text": "Form the monopoly and restrict output",
+          "cp": 40,
+          "ssp": -15,
+          "hip": 10,
+          "coh": -8,
+          "stance": "Imperialist"
+        },
+        {
+          "text": "Tax diamond exports to fund schools and railways",
+          "cp": 15,
+          "ssp": 20,
+          "hip": 15,
+          "coh": 10,
+          "stance": "Statesman"
+        }
+      ]
+    },
+    {
+      "id": "schreiner",
+      "name": "Olive Schreiner",
+      "role": "Cape writer and social critic",
+      "portrait": "reformer",
+      "theme": "Social justice",
+      "era": "1855–1920 • Cape Colony",
+      "culture": "South African literature and critique of monopoly",
+      "bio": "Schreiner lived in the diamond country and became a fierce critic of monopoly capitalism and racial injustice.",
+      "significance": "A contemporary voice questioning the social cost of mining monopolies.",
+      "quote": "Great fortunes are shipped to London, yet the workers who dug the earth have neither votes nor fair wages.",
+      "choices": [
+        {
+          "text": "Invest diamond taxes in schools, clinics and worker rights",
+          "cp": 5,
+          "ssp": 18,
+          "hip": 16,
+          "coh": 12,
+          "stance": "Social legacy"
+        }
+      ]
+    }
+  ],
+  "gazette": {
+    "masthead": "The Cape Argus & Diamond Fields Telegraph",
+    "date": "Kimberley & Cape Town · March 1888",
+    "headline": "De Beers Consolidated Mines formed: Rhodes and Barnato create monopoly",
+    "sub": "One corporation now controls Kimberley production and world prices",
+    "articles": [
+      {
+        "title": "Eliminating competition",
+        "body": "With Rothschild backing Rhodes buys out Barnato's Kimberley Central and creates a global monopoly."
+      },
+      {
+        "title": "From Manchester to Kimberley",
+        "body": "Railways link Kimberley to Cape Town docks, tying the industrial revolution of Britain to Southern African mining."
+      }
+    ],
+    "notice": "Final round: resolve it to see your social legacy."
+  },
+  "insight": {
+    "q": "How did forming a monopoly like De Beers Consolidated Mines benefit mine owners in Kimberley?",
+    "options": [
+      "By eliminating competition, pooling capital for deep-level machinery and controlling supply so world prices stayed high.",
+      "It gave every digger an equal share of profit.",
+      "It shut down railways to the coast."
+    ],
+    "correct": 0,
+    "explain": "The monopoly pooled capital for deep shafts and controlled global supply and prices."
+  }
+}
